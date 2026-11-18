@@ -1,0 +1,118 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/app.css';
+import Icon from '../components/Icon.astro';
+import LibraryArt from '../components/LibraryArt.astro';
+interface Props {
+  title: string;
+  description: string;
+  notFound?: boolean;
+}
+const { title, description, notFound = false } = Astro.props;
+const path = Astro.url.pathname;
+const pageTitle = `${title} · Prompt Library`;
+const canonical = notFound ? undefined : new URL(path, Astro.site);
+const shareImage = new URL('/partage.png', Astro.site);
+---
+
+<!doctype html>
+<html lang="fr" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <title>{pageTitle}</title>
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:site_name" content="Prompt Library" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical.href} />}
+    <meta property="og:image" content={shareImage.href} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Prompt Library. Trouver un prompt."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('prompt-library:appearance');
+        if (saved === 'dark' || saved === 'light')
+          document.documentElement.dataset.theme = saved;
+      } catch {
+        /* The system preference stays active when storage is unavailable. */
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">
+      Aller au contenu
+    </a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand" aria-label="Prompt Library, accueil">
+          <LibraryArt size={32} />
+          <span>Prompt Library</span>
+        </a>
+        <label
+          class="btn btn-ghost swap swap-rotate theme-swap"
+          title="Basculer entre les modes clair et sombre"
+          data-appearance
+          hidden
+        >
+          <input
+            type="checkbox"
+            class="theme-controller"
+            value="dark"
+            role="switch"
+            aria-label="Mode sombre"
+            autocomplete="off"
+          />
+          <Icon name="sun" class="swap-off" />
+          <Icon name="moon" class="swap-on" />
+        </label>
+      </div>
+    </header>
+    <slot />
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>
+          <LibraryArt size={20} />
+          Prompt Library
+        </span>
+        <nav class="footer-links" aria-label="Informations du site">
+          <a
+            href="/mentions-legales/"
+            aria-current={path === '/mentions-legales/' ? 'page' : undefined}
+          >
+            Mentions légales
+          </a>
+          <a
+            href="/confidentialite/"
+            aria-current={path === '/confidentialite/' ? 'page' : undefined}
+          >
+            Politique de confidentialité
+          </a>
+          <a href="/confidentialite/#contact">Contact</a>
+          <a href="/catalog.json">
+            <Icon name="braces" /> Catalogue JSON
+          </a>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/appearance';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+.workshop-space {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--gap-4);
+}
+
+.workshop .field-list {
+  margin-block-start: var(--gap-2);
+}
+
+.workshop .prompt-field .input {
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  border-color: var(--field-border);
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  font: inherit;
+  box-shadow: none;
+}
+
+.workshop .prompt-field textarea[rows='2'] {
+  min-block-size: 4.5rem;
+}
+
+.workshop-field-controls,
+.workshop-metadata {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: start;
+  gap: var(--gap-2);
+}
+
+.workshop-trial h3 {
+  margin-block-start: var(--gap-3);
+  margin-block-end: var(--gap-1);
+  font-size: var(--type-body);
+  font-weight: 650;
+}
+
+.workshop-trial .prompt-preview {
+  max-block-size: min(20rem, 45vh);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.workshop-export {
+  margin-block-start: var(--gap-4);
+  padding-block-start: var(--gap-3);
+  border-block-start: 1px solid var(--line);
+}
+
+.workshop-metadata {
+  max-inline-size: 54rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block-start: var(--gap-3);
+}
+
+.workshop-feedback {
+  font-size: var(--type-small-body);
+}
+
+.workshop-feedback:not(:empty) {
+  margin-block-start: var(--gap-1);
+}
+
+.workshop-feedback[data-error] {
+  margin-block-start: 0;
+  color: var(--color-error);
+}
+
+.workshop .prompt-field [aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+@media (max-width: 52rem) {
+  .workshop-space {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 35rem) {
+  .workshop-metadata {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

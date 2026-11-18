@@ -1,0 +1,69 @@
+.workshop-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-1);
+  min-block-size: 2.75rem;
+  margin-inline-start: auto;
+  color: var(--color-accent-content);
+  font-size: var(--type-small-body);
+}
+
+.catalog-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-2) var(--gap-3);
+  padding-block-start: var(--gap-3);
+}
+
+.catalog-shortcuts section {
+  flex: 1 1 16rem;
+  min-inline-size: 0;
+  max-inline-size: 24rem;
+  overflow-wrap: anywhere;
+}
+
+.catalog-shortcuts h2 {
+  margin-block-end: var(--gap-1);
+  font-size: var(--type-body);
+  line-height: 1.4;
+}
+
+.catalog-shortcuts ul {
+  display: grid;
+  gap: var(--gap-1);
+}
+
+.catalog-shortcuts .card {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--gap-1);
+  min-block-size: 44px;
+  padding: var(--gap-1) var(--gap-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ui);
+  background: var(--color-base-100);
+  font-size: var(--type-small-body);
+  font-weight: 500;
+}
+
+.catalog-shortcuts .card svg {
+  color: var(--color-accent-content);
+}
+
+.catalog-shortcuts .card:active {
+  color: var(--color-accent-content);
+  background: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .catalog-shortcuts .card:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+}
+
+@media (max-width: 35rem) {
+  .workshop-link {
+    margin-inline-start: 0;
+  }
+}

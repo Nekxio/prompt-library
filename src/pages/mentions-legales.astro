@@ -1,0 +1,69 @@
+---
+import ExternalLink from '../components/ExternalLink.astro';
+import Shell from '../layouts/Shell.astro';
+---
+
+<Shell
+  title="Mentions légales"
+  description="Informations sur l’édition et l’hébergement de Prompt Library."
+>
+  <main id="main-content" class="container legal-page" tabindex="-1">
+    <div class="legal-copy">
+      <h1>Mentions légales</h1>
+
+      <section>
+        <h2>Édition</h2>
+        <p>
+          Prompt Library est un catalogue de modèles de prompts édité à titre
+          non professionnel depuis la France.
+        </p>
+        <p>
+          <ExternalLink
+            class="link"
+            href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049568614"
+          >
+            L’article 1-1, II, de la loi pour la confiance dans l’économie
+            numérique
+          </ExternalLink>{' '}
+          permet à l’éditeur non professionnel de publier les seules coordonnées
+          de son hébergeur s’il lui a communiqué ses éléments d’identification.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="hebergement" tabindex="-1">
+          Hébergement
+        </h2>
+        <p>Le catalogue est hébergé sur Cloudflare Workers Static Assets.</p>
+        <address class="not-italic">
+          Cloudflare, Inc.
+          <br />
+          101 Townsend Street
+          <br />
+          San Francisco, CA 94107, États-Unis
+          <br />
+          <a class="link" href="tel:+16503198930">
+            +1 650 319 8930
+          </a>
+        </address>
+        <p>
+          Si vous êtes nommé ou désigné sur ce site, vous pouvez adresser votre
+          demande de droit de réponse à l’hébergeur. Il la transmet au directeur
+          de la publication conformément au III du même article.
+        </p>
+      </section>
+
+      <section>
+        <h2>Crédits</h2>
+        <p>
+          Consultez les{' '}
+          <a class="link" href="/third-party-notices.txt">
+            licences des ressources
+          </a>{' '}
+          distribuées avec le catalogue, dont la police Inter et les icônes
+          Lucide.
+        </p>
+      </section>
+    </div>
+  </main>
+</Shell>

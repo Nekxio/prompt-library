@@ -1,0 +1,46 @@
+---
+import { markdownPreview } from '../lib/markdown-preview';
+import type { renderTemplate } from '../lib/template';
+import Icon from './Icon.astro';
+
+interface Props {
+  id?: string;
+  labelledBy?: string;
+  parts?: ReturnType<typeof renderTemplate>['parts'];
+  hidden?: boolean;
+  markdown?: boolean;
+}
+
+const {
+  id,
+  labelledBy,
+  parts = [],
+  hidden = false,
+  markdown = false,
+} = Astro.props;
+const previewParts: ReturnType<typeof markdownPreview> = markdown
+  ? markdownPreview(parts)
+  : parts;
+---
+
+<div class="mockup-code prompt-code">
+  {markdown && (
+    <div class="prompt-code-caption">
+      <Icon name="file" size={16} /> Markdown
+    </div>
+  )}
+  <pre
+    id={id}
+    class="prompt-preview"
+    role="region"
+    aria-label={labelledBy ? undefined : 'Texte du prompt'}
+    aria-labelledby={labelledBy}
+    tabindex="0"
+    data-preview
+    data-markdown={markdown || undefined}
+    hidden={hidden}
+  ><code>{previewParts.map(({ text, unresolved, syntax }) => {
+    const content = unresolved ? <mark>{text}</mark> : text;
+    return syntax ? <span class={`markdown-${syntax}`}>{content}</span> : content;
+  })}</code></pre>
+</div>

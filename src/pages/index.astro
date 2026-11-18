@@ -1,16 +1,205 @@
 ---
+import Shell from '../layouts/Shell.astro';
+import CatalogIllustration from '../components/CatalogIllustration.astro';
+import FavoriteButton from '../components/FavoriteButton.astro';
+import Icon from '../components/Icon.astro';
+import { getPrompts } from '../lib/catalog';
+import { categories } from '../lib/taxonomy';
+import { formatCount } from '../lib/discovery';
+import '../styles/catalog-shortcuts.css';
+const prompts = await getPrompts();
+const publishedCategories = categories
+  .map((category) => ({
+    ...category,
+    count: prompts.filter((prompt) => prompt.category === category.id).length,
+  }))
+  .filter(({ count }) => count > 0);
+const navigation = [
+  { id: 'all' as const, label: 'Tous les prompts', count: prompts.length },
+  ...publishedCategories,
+];
+const categoryLabels = new Map(categories.map(({ id, label }) => [id, label]));
+const description =
+  'Choisissez un prompt, complétez les champs utiles et copiez le texte.';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Shell title="Trouver un prompt" description={description}>
+  <main id="main-content" class="container catalog-page" tabindex="-1">
+    <header class="catalog-intro">
+      <div class="intro-copy">
+        <h1>
+          <span class="compact-copy">Trouver un prompt</span>
+          <span class="wide-copy">Catalogue de prompts</span>
+        </h1>
+        <p>
+          <span class="compact-copy">{description}</span>
+          <span class="wide-copy">
+            Complétez un modèle, puis copiez-le dans votre outil d’IA.
+          </span>
+        </p>
+        <div class="hidden lg:block">
+          <a class="workshop-link" href="/atelier/">
+            <Icon name="plus" size={16} /> Créer un modèle de prompt
+          </a>
+        </div>
+      </div>
+      <CatalogIllustration />
+    </header>
+    <div class="catalog-tools" data-filter-ui hidden>
+      <div class="search-toolbar">
+        <div class="input search-box">
+          <Icon name="search" />
+          <label class="sr-only" for="search">
+            Rechercher un prompt
+          </label>
+          <input
+            id="search"
+            type="search"
+            autocomplete="off"
+            aria-keyshortcuts="Control+K Meta+K"
+            placeholder="Rechercher un prompt…"
+          />
+          <kbd class="kbd" aria-hidden="true" data-shortcut>
+            ⌘ K
+          </kbd>
+        </div>
+        <div class="mobile-category">
+          <label class="sr-only" for="mobile-category">
+            Catégorie
+          </label>
+          <select class="select" id="mobile-category">
+            <option value="">Toutes les catégories</option>
+            {publishedCategories.map(({ id, label }) => (
+              <option value={id}>{label}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="catalog-shortcuts" data-shortcuts hidden>
+      <section aria-labelledby="favorites-title" data-favorites hidden>
+        <h2 id="favorites-title">Mes favoris</h2>
+        <ul data-favorite-links></ul>
+      </section>
+      <section aria-labelledby="last-copied-title" data-last-copied hidden>
+        <h2 id="last-copied-title">Dernier prompt copié</h2>
+        <a class="card" data-last-copied-link></a>
+      </section>
+    </div>
+    <div class="catalog-body">
+      <aside
+        class="category-rail"
+        aria-labelledby="category-label"
+        data-filter-ui
+        hidden
+      >
+        <h2 id="category-label">Catégories</h2>
+        <div class="category-buttons">
+          {navigation.map(({ id, label, count }) => (
+            <button
+              type="button"
+              class="btn btn-ghost category-button"
+              data-category={id === 'all' ? '' : id}
+              aria-pressed={id === 'all' ? 'true' : 'false'}
+            >
+              <Icon name={id} />
+              <span>{label}</span>
+              <span class="category-count" aria-hidden="true">
+                {count}
+              </span>
+            </button>
+          ))}
+        </div>
+      </aside>
+      <section class="catalog-results" aria-labelledby="results-title">
+        <div class="results-bar">
+          <h2 id="results-title">Tous les prompts</h2>
+          <span id="result-count" class="result-count">
+            {formatCount(prompts.length)}
+          </span>
+          <button
+            id="clear-top"
+            class="btn btn-ghost clear-filters"
+            type="button"
+            hidden
+          >
+            Effacer les filtres
+          </button>
+          <a class="workshop-link" href="/atelier/">
+            <Icon name="plus" size={16} /> Créer un modèle de prompt
+          </a>
+        </div>
+        <span class="sr-only" role="status" id="search-status"></span>
+        <div class="card-grid">
+          {prompts.map(
+            ({
+              id,
+              url,
+              title,
+              aliases,
+              description,
+              descriptionParagraphs,
+              category,
+              body,
+            }) => (
+              <article
+                class="card prompt-card"
+                data-entry={JSON.stringify({
+                  id,
+                  title,
+                  aliases,
+                  description,
+                  category,
+                  body,
+                })}
+              >
+                <div class="prompt-card-heading">
+                  <h3>
+                    <a class="prompt-link" href={url}>
+                      {title}
+                    </a>
+                  </h3>
+                  <FavoriteButton promptId={id} promptTitle={title} />
+                </div>
+                <p>
+                  {descriptionParagraphs[0]}
+                  {descriptionParagraphs.length > 1 && (
+                    <span class="hidden lg:inline">
+                      {' '}
+                      {descriptionParagraphs.slice(1).join(' ')}
+                    </span>
+                  )}
+                </p>
+                <span class="card-category">
+                  <Icon name={category} size={16} />{' '}
+                  {categoryLabels.get(category)}
+                </span>
+              </article>
+            ),
+          )}
+        </div>
+        <div class="empty-state" id="empty-state" hidden>
+          <Icon name="search" />
+          <h3>Aucun prompt trouvé</h3>
+          <p id="empty-message">Essayez une recherche avec un seul mot.</p>
+          <div class="empty-actions">
+            <button
+              id="broaden-search"
+              class="btn btn-primary"
+              type="button"
+              hidden
+            >
+              Rechercher dans toutes les catégories
+            </button>
+            <button id="clear-empty" class="btn btn-ghost" type="button">
+              Effacer les filtres
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</Shell>
+<script>
+  import '../scripts/catalog-page';
+</script>

@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-25T13:53:00Z",
+  "title": "Prompt Library",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Action blue",
+        "tonalRamp": [
+          "oklch(0.15 0.1033 264.66)",
+          "oklch(0.26 0.179 264.66)",
+          "oklch(0.38 0.202 264.66)",
+          "oklch(0.5 0.202 264.66)",
+          "oklch(0.62 0.202 264.66)",
+          "oklch(0.74 0.1333 264.66)",
+          "oklch(0.86 0.0684 264.66)",
+          "oklch(0.95 0.0236 264.66)"
+        ]
+      },
+      "primary-content": {
+        "role": "neutral",
+        "displayName": "Action label",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.26 0 0)",
+          "oklch(0.38 0 0)",
+          "oklch(0.5 0 0)",
+          "oklch(0.62 0 0)",
+          "oklch(0.74 0 0)",
+          "oklch(0.86 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Supporting text",
+        "tonalRamp": [
+          "oklch(0.15 0.0227 262.90)",
+          "oklch(0.26 0.0227 262.90)",
+          "oklch(0.38 0.0227 262.90)",
+          "oklch(0.5 0.0227 262.90)",
+          "oklch(0.62 0.0227 262.90)",
+          "oklch(0.74 0.0227 262.90)",
+          "oklch(0.86 0.0227 262.90)",
+          "oklch(0.95 0.0227 262.90)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Selected surface",
+        "tonalRamp": [
+          "oklch(0.15 0.0224 269.44)",
+          "oklch(0.26 0.0224 269.44)",
+          "oklch(0.38 0.0224 269.44)",
+          "oklch(0.5 0.0224 269.44)",
+          "oklch(0.62 0.0224 269.44)",
+          "oklch(0.74 0.0224 269.44)",
+          "oklch(0.86 0.0224 269.44)",
+          "oklch(0.95 0.0224 269.44)"
+        ]
+      },
+      "accent-content": {
+        "role": "primary",
+        "displayName": "Accent text",
+        "tonalRamp": [
+          "oklch(0.15 0.1028 265.08)",
+          "oklch(0.26 0.1783 265.08)",
+          "oklch(0.38 0.183 265.08)",
+          "oklch(0.5 0.183 265.08)",
+          "oklch(0.62 0.183 265.08)",
+          "oklch(0.74 0.1333 265.08)",
+          "oklch(0.86 0.0684 265.08)",
+          "oklch(0.95 0.0235 265.08)"
+        ]
+      },
+      "base-100": {
+        "role": "neutral",
+        "displayName": "Page surface",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.26 0 0)",
+          "oklch(0.38 0 0)",
+          "oklch(0.5 0 0)",
+          "oklch(0.62 0 0)",
+          "oklch(0.74 0 0)",
+          "oklch(0.86 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "base-200": {
+        "role": "neutral",
+        "displayName": "Grouped surface",
+        "tonalRamp": [
+          "oklch(0.15 0.0028 264.54)",
+          "oklch(0.26 0.0028 264.54)",
+          "oklch(0.38 0.0028 264.54)",
+          "oklch(0.5 0.0028 264.54)",
+          "oklch(0.62 0.0028 264.54)",
+          "oklch(0.74 0.0028 264.54)",
+          "oklch(0.86 0.0028 264.54)",
+          "oklch(0.95 0.0028 264.54)"
+        ]
+      },
+      "base-300": {
+        "role": "neutral",
+        "displayName": "Divider"
+      },
+      "base-content": {
+        "role": "neutral",
+        "displayName": "Reading text",
+        "tonalRamp": [
+          "oklch(0.15 0.031 273.14)",
+          "oklch(0.26 0.031 273.14)",
+          "oklch(0.38 0.031 273.14)",
+          "oklch(0.5 0.031 273.14)",
+          "oklch(0.62 0.031 273.14)",
+          "oklch(0.74 0.031 273.14)",
+          "oklch(0.86 0.031 273.14)",
+          "oklch(0.95 0.0236 273.14)"
+        ]
+      },
+      "error": {
+        "role": "tertiary",
+        "displayName": "Validation amber",
+        "tonalRamp": [
+          "oklch(0.15 0.0354 59.23)",
+          "oklch(0.26 0.0614 59.23)",
+          "oklch(0.38 0.0898 59.23)",
+          "oklch(0.5 0.1116 59.23)",
+          "oklch(0.62 0.1116 59.23)",
+          "oklch(0.74 0.1116 59.23)",
+          "oklch(0.86 0.0926 59.23)",
+          "oklch(0.95 0.0309 59.23)"
+        ]
+      },
+      "field-border": {
+        "role": "neutral",
+        "displayName": "Editable field outline"
+      },
+      "catalogue-banner": {
+        "role": "neutral",
+        "displayName": "Catalogue banner"
+      },
+      "sheet-ink": {
+        "role": "accent",
+        "displayName": "Printed sheet ink"
+      },
+      "sheet-paper": {
+        "role": "accent",
+        "displayName": "Front sheet"
+      },
+      "sheet-back": {
+        "role": "accent",
+        "displayName": "Back sheet"
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Page title",
+        "purpose": "Page headings outside the illustrated desktop banner."
+      },
+      "card-title": {
+        "displayName": "Card title",
+        "purpose": "The first text in each linked prompt summary."
+      },
+      "catalogue-headline": {
+        "displayName": "Desktop catalogue title",
+        "purpose": "The title inside the illustrated desktop banner."
+      }
+    },
+    "shadows": [
+      {
+        "name": "printed-sheet",
+        "value": "2px 5px 0 color-mix(in srgb, var(--sheet-ink) 12%, transparent)",
+        "purpose": "Separate the layers of the desktop paper illustration."
+      }
+    ],
+    "motion": [
+      {
+        "name": "interaction",
+        "value": "border-color 130ms ease-out",
+        "purpose": "Respond to hover and press. Switch immediately with reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack-preparation",
+        "value": "52rem"
+      },
+      {
+        "name": "category-select",
+        "value": "64rem"
+      },
+      {
+        "name": "single-card-column",
+        "value": "35rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Copy action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Copy the current text from the top of the preview.",
+      "html": "<button class=\"btn btn-primary ds-primary\" type=\"button\"><svg aria-hidden=\"true\" focusable=\"false\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>Copier le prompt</button>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-block-size:2.75rem;padding:.5rem 1rem;border-radius:8px;font:500 .875rem/1.4 \"Inter Variable\",Inter,system-ui,sans-serif;cursor:pointer;color:var(--color-primary-content, light-dark(#ffffff, #111c38));background:var(--color-primary, light-dark(#2654d3, #9eb8ff));border:1px solid var(--color-primary, light-dark(#2654d3, #9eb8ff))}.ds-primary:is(:hover,:active){background:var(--color-accent-content, light-dark(#274fc0, #a1bcff))}.ds-primary:focus-visible{outline:2px solid var(--color-primary, light-dark(#2654d3, #9eb8ff));outline-offset:3px}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet control for clearing or restoring field values.",
+      "html": "<button class=\"btn btn-ghost ds-ghost\" type=\"button\">Effacer les réponses</button>",
+      "css": ".ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-block-size:2.75rem;padding:.5rem 1rem;border-radius:8px;font:500 .875rem/1.4 \"Inter Variable\",Inter,system-ui,sans-serif;cursor:pointer;color:var(--color-base-content, light-dark(#1c2030, #f0f1f4));background:var(--color-base-100, light-dark(#ffffff, #17181b));border:1px solid var(--field-border, light-dark(#858c99, #767e8f))}.ds-ghost:hover{background:var(--color-base-200, light-dark(#f4f5f7, #202125))}.ds-ghost:active{background:var(--color-accent, light-dark(#e9efff, #262f47))}.ds-ghost:focus-visible{outline:2px solid var(--color-primary, light-dark(#2654d3, #9eb8ff));outline-offset:3px}"
+    },
+    {
+      "name": "Category row",
+      "kind": "nav",
+      "refersTo": "category-selected",
+      "description": "Selected category with its prompt count aligned to the end.",
+      "html": "<button class=\"btn btn-ghost ds-category\" type=\"button\" aria-pressed=\"true\"><svg aria-hidden=\"true\" focusable=\"false\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m18 16 4-4-4-4m-12 0-4 4 4 4m8.5-12-5 16\"/></svg><span>Développement</span><span class=\"ds-count\">2</span></button>",
+      "css": ".ds-category{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-block-size:2.75rem;padding:.5rem 1rem;border-radius:8px;font:500 .875rem/1.4 \"Inter Variable\",Inter,system-ui,sans-serif;cursor:pointer;justify-content:flex-start;color:var(--color-accent-content, light-dark(#274fc0, #a1bcff));background:var(--color-accent, light-dark(#e9efff, #262f47));border:1px solid transparent;font-weight:650}.ds-category:focus-visible{outline:2px solid var(--color-primary, light-dark(#2654d3, #9eb8ff));outline-offset:3px}"
+    },
+    {
+      "name": "Site information navigation",
+      "kind": "nav",
+      "description": "Shared footer links wrap and retain an offset keyboard focus outline.",
+      "html": "<nav class=\"ds-footer-links\" aria-label=\"Informations du site\"><a class=\"ds-footer-link\" href=\"/mentions-legales/\">Mentions légales</a><a class=\"ds-footer-link\" href=\"/confidentialite/\">Politique de confidentialité</a><a class=\"ds-footer-link\" href=\"/confidentialite/#contact\">Contact</a></nav>",
+      "css": ".ds-footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.5rem}.ds-footer-link{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--color-secondary, light-dark(#565d6a, #b0b3be));text-decoration:underline;text-underline-offset:.2em;font:400 .875rem/1.55 \"Inter Variable\",Inter,system-ui,sans-serif}.ds-footer-link:hover{color:var(--color-primary, light-dark(#2654d3, #9eb8ff))}.ds-footer-link:focus-visible{outline:2px solid var(--color-primary, light-dark(#2654d3, #9eb8ff));outline-offset:3px}"
+    },
+    {
+      "name": "Compact prompt card",
+      "kind": "card",
+      "refersTo": "prompt-card",
+      "description": "A compact catalogue task with its outcome, category and tool names.",
+      "html": "<article class=\"ds-card\"><h3><a href=\"/prompts/clarifier-un-message/\">Clarifier un message</a></h3><p>Faites ressortir la demande et son échéance en gardant le ton de votre message.</p><div><span>Rédaction</span><span>Claude · Copilot</span></div></article>",
+      "css": ".ds-card{position:relative;padding:1rem;border:1px solid var(--color-base-300, light-dark(#dce0e7, #383b42));border-radius:8px;background:var(--color-base-100, light-dark(#ffffff, #17181b));color:var(--color-base-content, light-dark(#1c2030, #f0f1f4));font:400 .875rem/1.55 \"Inter Variable\",Inter,system-ui,sans-serif}.ds-card h3{margin:0;font-size:1.125rem;font-weight:650}.ds-card a{color:inherit;text-decoration:none}.ds-card a::after{content:\"\";position:absolute;inset:0;border-radius:8px}.ds-card:focus-within{outline:2px solid var(--color-primary, light-dark(#2654d3, #9eb8ff));outline-offset:3px}.ds-card:hover{border-color:var(--color-primary, light-dark(#2654d3, #9eb8ff))}.ds-card p{margin:.5rem 0 1.5rem;color:var(--color-secondary, light-dark(#565d6a, #b0b3be))}.ds-card div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;color:var(--color-secondary, light-dark(#565d6a, #b0b3be))}.ds-card div span:first-child{color:var(--color-accent-content, light-dark(#274fc0, #a1bcff))}"
+    },
+    {
+      "name": "Multiline field",
+      "kind": "input",
+      "refersTo": "text-entry",
+      "description": "A labelled field for an exact multiline value.",
+      "html": "<label class=\"ds-field\">Comportement attendu<textarea class=\"textarea ds-entry\" rows=\"3\"></textarea></label>",
+      "css": ".ds-field{display:grid;gap:.5rem;color:var(--color-base-content, light-dark(#1c2030, #f0f1f4));font:500 1rem/1.4 \"Inter Variable\",Inter,system-ui,sans-serif}.ds-entry{min-height:6rem;padding:.5rem .75rem;font-family:inherit;font-size:1rem;line-height:1.55;font-weight:400;background:var(--color-base-100, light-dark(#ffffff, #17181b));color:var(--color-base-content, light-dark(#1c2030, #f0f1f4));border:1px solid var(--field-border, light-dark(#858c99, #767e8f));border-radius:8px;resize:vertical}.ds-entry:focus-visible{outline:2px solid var(--color-primary, light-dark(#2654d3, #9eb8ff));outline-offset:3px}"
+    },
+    {
+      "name": "Example disclosure",
+      "kind": "custom",
+      "refersTo": "prompt-example",
+      "description": "A keyboard-operable disclosure before the form pairs a fictional input with its possible result.",
+      "html": "<details class=\"ds-example\"><summary>Voir un exemple</summary><dl><dt>Texte de départ</dt><dd>Il me faudrait les tailles jeudi midi.</dd><dt>Résultat possible</dt><dd>Pouvez-vous m’envoyer vos tailles d’ici jeudi midi ?</dd></dl></details>",
+      "css": ".ds-example{padding:1rem;border:1px solid var(--color-base-300, light-dark(#dce0e7, #383b42));border-radius:8px;max-inline-size:72ch;color:var(--color-base-content, light-dark(#1c2030, #f0f1f4));background:var(--color-base-100, light-dark(#ffffff, #17181b));font:400 1rem/1.55 \"Inter Variable\",Inter,system-ui,sans-serif}.ds-example summary{font-weight:500;cursor:pointer}.ds-example dt{margin-top:1rem;font-weight:500}.ds-example dd{margin:.25rem 0}.ds-example summary:focus-visible{outline:2px solid var(--color-primary, light-dark(#2654d3, #9eb8ff));outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Find a prompt for the task at hand.",
+    "overview": "The desktop catalogue uses the original illustrated banner and cards with full descriptions. Compact cards show the first paragraph. The preparation page places copy and edit above the prepared text.",
+    "keyCharacteristics": [
+      "Blue selection and visible keyboard focus",
+      "Self-hosted Inter",
+      "One corner radius",
+      "Labeled tool badges on desktop cards and named SVGL marks on prompt pages"
+    ],
+    "rules": [],
+    "dos": [
+      "Identify possible example results.",
+      "Retain the current text when copying is blocked.",
+      "Keep legal and privacy links in the shared footer."
+    ],
+    "donts": []
+  }
+}

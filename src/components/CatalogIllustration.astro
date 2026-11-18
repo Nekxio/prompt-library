@@ -1,0 +1,115 @@
+<div class="library-art" aria-hidden="true">
+  <div class="print-field"></div>
+  <div class="card-stack">
+    <div class="sheet sheet-back"></div>
+    <div class="sheet sheet-middle"></div>
+    <div class="sheet sheet-face">
+      <div class="sheet-tab"></div>
+      <div class="template-symbol">
+        &#123;<i></i>&#125;
+      </div>
+      <div class="print-lines">
+        <i></i>
+        <i></i>
+        <i></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .library-art {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 39%;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    color: var(--sheet-ink);
+  }
+  .print-field {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(currentColor 0.8px, transparent 1px);
+    background-size: 13px 13px;
+    opacity: 0.34;
+    mask-image: linear-gradient(100deg, transparent, currentColor 38%);
+  }
+  .card-stack {
+    position: absolute;
+    inset-inline-start: 25%;
+    inset-block-start: 17%;
+    width: 47%;
+    aspect-ratio: 1.53;
+    transform: rotate(-13deg) skew(8deg, 2deg);
+  }
+  .sheet {
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--sheet-ink);
+    border-radius: var(--radius-ui);
+    box-shadow: 2px 4px 6px
+      color-mix(in srgb, var(--sheet-ink) 12%, transparent);
+  }
+  .sheet-back {
+    background: var(--sheet-back);
+    transform: translate(12%, 14%) rotate(11deg);
+  }
+  .sheet-middle {
+    background: var(--color-accent);
+    transform: translate(6%, 8%) rotate(5.5deg);
+  }
+  .sheet-face {
+    background: var(--sheet-paper);
+    overflow: hidden;
+  }
+  .sheet-tab {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 13%;
+    background: var(--sheet-ink);
+  }
+  .template-symbol {
+    position: absolute;
+    left: 11%;
+    top: 20%;
+    font:
+      bold clamp(1.75rem, 3.1vw, 3rem)/1 ui-monospace,
+      monospace;
+    letter-spacing: -0.16em;
+  }
+  .template-symbol i {
+    display: inline-block;
+    width: 0.35em;
+    height: 0.085em;
+    margin-inline: 0.12em;
+    vertical-align: 0.07em;
+    background: currentColor;
+  }
+  .print-lines {
+    position: absolute;
+    left: 12%;
+    bottom: 14%;
+    width: 70%;
+    display: grid;
+    gap: 5px;
+  }
+  .print-lines i {
+    display: block;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.56;
+  }
+  .print-lines i:nth-child(2) {
+    width: 73%;
+  }
+  .print-lines i:last-child {
+    width: 48%;
+  }
+  @media (width < 64rem) {
+    .library-art {
+      display: none;
+    }
+  }
+</style>

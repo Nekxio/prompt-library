@@ -1,8 +1,14 @@
 .astro
 .wrangler
+.impeccable/hook.cache.json
+.impeccable/critique/
+.impeccable/live/*
+!.impeccable/live/config.json
+floorplan/
 node_modules
 dist
 pnpm-lock.yaml
 playwright-report
 test-results
 src/content/prompts
+.agents/skills/daisyui

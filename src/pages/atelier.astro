@@ -1,0 +1,196 @@
+---
+import Shell from '../layouts/Shell.astro';
+import FeedbackToast from '../components/FeedbackToast.astro';
+import Icon from '../components/Icon.astro';
+import PromptPreview from '../components/PromptPreview.astro';
+import { getPrompts } from '../lib/catalog';
+import { categories } from '../lib/taxonomy';
+import '../styles/prompt.css';
+import '../styles/workshop.css';
+
+const addresses = (await getPrompts()).map(({ id, slug }) => ({ id, slug }));
+---
+
+<Shell
+  title="Créer un modèle de prompt"
+  description="Créez les champs de votre prompt, essayez le modèle et téléchargez-le au format Markdown."
+>
+  <main id="main-content" class="container prompt-page workshop" tabindex="-1">
+    <a class="catalog-return" href="/">
+      <Icon name="arrow-left" /> Retour au catalogue
+    </a>
+    <header class="prompt-heading">
+      <h1>Créer un modèle de prompt</h1>
+      <p>
+        Collez une consigne. Choisissez les passages à remplir à chaque
+        utilisation.
+      </p>
+    </header>
+    <noscript>
+      <p>
+        Activez JavaScript pour créer et télécharger un modèle dans cet onglet.
+      </p>
+    </noscript>
+    <div id="workshop" data-addresses={JSON.stringify(addresses)} hidden>
+      <p
+        id="workshop-error"
+        class="workshop-feedback"
+        role="alert"
+        data-error
+        hidden
+      ></p>
+      <div class="prompt-workspace workshop-space">
+        <section aria-labelledby="definir">
+          <h2 id="definir">Définir les champs</h2>
+          <div class="field-list">
+            <div class="prompt-field">
+              <label for="workshop-source">Consigne de départ</label>
+              <p class="field-help" id="workshop-selection-help">
+                Pour sélectionner du texte au clavier, utilisez Maj et les
+                flèches.
+              </p>
+              <textarea
+                class="textarea"
+                id="workshop-source"
+                rows="8"
+                autocomplete="off"
+                aria-describedby="workshop-selection-help"
+              ></textarea>
+            </div>
+            <div class="workshop-field-controls">
+              <div class="prompt-field" id="workshop-reuse" hidden>
+                <label for="workshop-choice">Champ à utiliser</label>
+                <select class="select" id="workshop-choice">
+                  <option value="">Nouveau champ</option>
+                </select>
+              </div>
+              <div class="prompt-field" id="workshop-name-field">
+                <label for="workshop-name">Nom du champ</label>
+                <input
+                  class="input"
+                  id="workshop-name"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Ex. Destinataire"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="prompt-actions">
+            <button class="btn btn-ghost" id="workshop-add" type="button">
+              <Icon name="plus" />{' '}
+              <span id="workshop-add-label">Créer le champ</span>
+            </button>
+            <button
+              class="btn btn-ghost"
+              id="workshop-undo"
+              type="button"
+              hidden
+            >
+              <Icon name="undo" />{' '}
+              <span id="workshop-undo-label">Annuler le dernier passage</span>
+            </button>
+          </div>
+          <p
+            class="workshop-feedback"
+            id="workshop-field-status"
+            role="status"
+          ></p>
+        </section>
+
+        <section class="preview-panel workshop-trial" aria-labelledby="essayer">
+          <h2 id="essayer">Essayer le modèle</h2>
+          <p class="field-requirement">
+            Votre consigne et vos réponses d’essai restent dans cet onglet.
+          </p>
+          <div class="field-list" id="workshop-answers" hidden></div>
+          <template id="workshop-answer">
+            <div class="prompt-field">
+              <label></label>
+              <textarea class="textarea" rows="2" autocomplete="off"></textarea>
+            </div>
+          </template>
+          <h3 id="workshop-preview-title">Aperçu du prompt</h3>
+          <p class="field-help" id="workshop-empty">
+            Saisissez une consigne pour lire son aperçu.
+          </p>
+          <PromptPreview
+            id="workshop-preview"
+            labelledBy="workshop-preview-title"
+            hidden
+          />
+        </section>
+      </div>
+
+      <section class="workshop-export" aria-labelledby="exporter">
+        <h2 id="exporter">Préparer le fichier Markdown</h2>
+        <p class="field-requirement">
+          Le fichier contient le modèle vierge. Vérifiez la consigne avant de le
+          partager.
+        </p>
+        <form id="workshop-export-form" novalidate>
+          <fieldset class="fieldset workshop-metadata">
+            <legend class="fieldset-legend sr-only">
+              Informations du modèle
+            </legend>
+            <div class="prompt-field">
+              <label for="workshop-title">Titre</label>
+              <input
+                class="input"
+                id="workshop-title"
+                type="text"
+                autocomplete="off"
+                required
+              />
+            </div>
+            <div class="prompt-field">
+              <label for="workshop-slug">Adresse dans le catalogue</label>
+              <input
+                class="input"
+                id="workshop-slug"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                autocapitalize="none"
+                aria-describedby="workshop-slug-help"
+                required
+              />
+              <p class="field-help" id="workshop-slug-help">
+                Le titre propose une adresse que vous pouvez modifier.
+              </p>
+            </div>
+            <div class="prompt-field">
+              <label for="workshop-description">Description</label>
+              <textarea
+                class="textarea"
+                id="workshop-description"
+                rows="2"
+                autocomplete="off"
+                required
+              ></textarea>
+            </div>
+            <div class="prompt-field">
+              <label for="workshop-category">Catégorie</label>
+              <select class="select" id="workshop-category" required>
+                <option value="">Choisir une catégorie</option>
+                {categories.map(({ id, label }) => (
+                  <option value={id}>{label}</option>
+                ))}
+              </select>
+            </div>
+          </fieldset>
+          <div class="prompt-actions">
+            <button class="btn btn-primary" type="submit">
+              <Icon name="download" /> Télécharger le modèle
+            </button>
+          </div>
+        </form>
+      </section>
+      <FeedbackToast />
+    </div>
+  </main>
+</Shell>
+
+<script>
+  import '../scripts/workshop-page';
+</script>
