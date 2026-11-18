@@ -1,0 +1,80 @@
+.saved-disclosure {
+  position: relative;
+  min-inline-size: 0;
+}
+.saved-disclosure summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  padding-inline: 0.25rem;
+  font-size: var(--type-small-body);
+  font-weight: 550;
+  cursor: pointer;
+  list-style: none;
+}
+.saved-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+.saved-disclosure[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.catalog-shortcuts {
+  position: absolute;
+  z-index: 3;
+  inset-inline-end: 0;
+  inline-size: min(23rem, calc(100vw - 2 * var(--gutter)));
+  max-block-size: min(26rem, 64vh);
+  overflow: auto;
+  padding: 1.1rem;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-ui);
+  background: var(--field-surface);
+  box-shadow: var(--shadow-menu);
+}
+.catalog-shortcuts section + section:not([hidden]) {
+  margin-block-start: 1rem;
+}
+.catalog-shortcuts section[hidden] + section {
+  margin-block-start: 0;
+}
+.catalog-shortcuts h2 {
+  font-size: var(--type-body);
+  margin-block-end: 0.5rem;
+}
+.catalog-shortcuts p {
+  color: var(--color-secondary);
+  font-size: var(--type-small-body);
+}
+.catalog-shortcuts a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-block-start: 1px solid var(--line);
+  min-block-size: 44px;
+  padding-block: 0.5rem;
+  font-size: var(--type-small-body);
+}
+.catalog-shortcuts a svg {
+  color: var(--color-primary);
+}
+
+@media (hover: hover) {
+  :is(.catalog-shortcuts a, .saved-disclosure summary):hover {
+    color: var(--color-primary);
+  }
+}
+
+@media (max-width: 40rem) {
+  .saved-disclosure {
+    position: static;
+  }
+  .saved-disclosure summary {
+    gap: 0.35rem;
+    padding-inline: 0.1rem;
+  }
+  .catalog-shortcuts {
+    inset-inline: 0;
+    inline-size: auto;
+  }
+}

@@ -1,0 +1,21 @@
+---
+import Icon from '../components/Icon.astro';
+import Shell from '../layouts/Shell.astro';
+---
+
+<Shell
+  title="Page introuvable"
+  description="Cette adresse ne correspond à aucune page du catalogue."
+  notFound
+>
+  <main id="main-content" class="container error-page" tabindex="-1">
+    <div class="missing-index">
+      <span class="error-code">404</span>
+      <h1>Page introuvable</h1>
+    </div>
+    <p>Cette adresse ne correspond à aucune page du catalogue.</p>
+    <a class="btn btn-primary" href="/">
+      <Icon name="arrow-left" /> Revenir au catalogue
+    </a>
+  </main>
+</Shell>

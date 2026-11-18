@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Volume · Revue de la proposition</title>
+    <link rel="icon" href="data:," />
+    <style>
+      @font-face {
+        font-family: Instrument;
+        src: url(media/instrument-sans.woff2) format('woff2');
+        font-weight: 400 700;
+        font-display: swap;
+      }
+      :root {
+        color-scheme: dark;
+        --base: #141517;
+        --panel: #1b1c1e;
+        --ink: #f3f2ef;
+        --muted: #bcbcc1;
+        --line: #3a3b40;
+        --accent: #ffac8c;
+        --size: 1180px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--base);
+        color: var(--ink);
+        font:
+          1rem/1.5 Instrument,
+          system-ui,
+          sans-serif;
+      }
+      header,
+      main,
+      footer {
+        width: min(calc(100% - 40px), var(--size));
+        margin: auto;
+      }
+      header {
+        min-height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        gap: 12px;
+      }
+      header b {
+        letter-spacing: -0.03em;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 0.2em;
+      }
+      a:hover {
+        color: var(--accent);
+      }
+      p {
+        max-width: 71ch;
+        color: var(--muted);
+        margin: 7px 0 16px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 590;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 5vw, 4.7rem);
+      }
+      h2 {
+        font-size: clamp(1.7rem, 3vw, 2.7rem);
+      }
+      h3 {
+        font-size: 1.22rem;
+      }
+      .intro {
+        padding: 42px 0 24px;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 22px;
+        flex-wrap: wrap;
+      }
+      .intro p {
+        margin-bottom: 0;
+      }
+      .open,
+      button,
+      select {
+        font: inherit;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background: var(--panel);
+        border-radius: 6px;
+        min-height: 38px;
+        padding: 7px 12px;
+      }
+      .open {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--base);
+        font-weight: 640;
+        white-space: nowrap;
+      }
+      .open:hover {
+        color: #7b2f19;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button[aria-pressed='true'] {
+        border-color: var(--accent);
+        background: #372921;
+        color: #ffe1d2;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .toolbar,
+      .switches,
+      .links,
+      .examples {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .toolbar {
+        justify-content: space-between;
+        margin: 12px 0;
+      }
+      .toolbar select,
+      .toolbar button,
+      .examples button {
+        font-size: 0.875rem;
+      }
+      .stage {
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        background: #202124;
+      }
+      .canvas {
+        display: grid;
+        place-items: start center;
+        padding: 0;
+        min-width: 0;
+      }
+      .canvas img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .canvas.phone,
+      .canvas.tablet {
+        padding: 16px;
+        background: #242527;
+      }
+      .canvas.phone img {
+        width: min(390px, 100%);
+        border: 1px solid var(--line);
+      }
+      .canvas.tablet img {
+        width: min(600px, 100%);
+        border: 1px solid var(--line);
+      }
+      figcaption {
+        font-size: 0.875rem;
+        color: var(--muted);
+        padding: 10px 16px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      section.block {
+        border-top: 1px solid var(--line);
+        padding: 32px 0;
+        margin-top: 30px;
+      }
+      .columns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px;
+      }
+      .columns > div {
+        min-width: 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 12px 0 0;
+        font-size: 0.92rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 9px 5px;
+        border-bottom: 1px solid var(--line);
+      }
+      td:not(:first-child),
+      th:not(:first-child) {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .links a {
+        margin-right: 12px;
+      }
+      .clips {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 18px;
+      }
+      .clips figure {
+        margin: 0;
+      }
+      .clips figcaption {
+        padding: 7px 0;
+      }
+      .clips video {
+        display: block;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: var(--panel);
+      }
+      .samples {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .samples img {
+        height: 94px;
+        width: 94px;
+        object-fit: contain;
+        background: var(--panel);
+        border-radius: 9px;
+      }
+      .samples p {
+        margin: 0;
+      }
+      details {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      summary {
+        cursor: pointer;
+        min-height: 34px;
+      }
+      .state-list {
+        columns: 2;
+        list-style: none;
+        padding: 0;
+        margin: 6px 0;
+      }
+      .state-list a {
+        display: inline-block;
+        padding-block: 5px;
+      }
+      footer {
+        padding: 16px 0 45px;
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+      code {
+        color: var(--ink);
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 720px) {
+        header,
+        main,
+        footer {
+          width: min(calc(100% - 26px), var(--size));
+        }
+        .columns,
+        .clips {
+          grid-template-columns: 1fr;
+        }
+        .intro {
+          padding-top: 26px;
+        }
+        .toolbar {
+          align-items: flex-start;
+        }
+        .state-list {
+          columns: 1;
+        }
+        .switches {
+          gap: 4px;
+        }
+        button,
+        select {
+          padding: 6px 8px;
+        }
+        table {
+          font-size: 0.81rem;
+        }
+        .canvas.phone,
+        .canvas.tablet {
+          padding: 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>Prompt Library</b><a href="@@MOODBOARD@@">Références visuelles</a>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>Volume compact</h1>
+          <p>Une proposition à essayer sur les huit prompts publiés.</p>
+        </div>
+        <a class="open" href="compact.html?apparence=sombre"
+          >Ouvrir le prototype <span aria-hidden="true">↗</span></a
+        >
+      </div>
+      <section aria-label="Comparaison des captures">
+        <div class="toolbar">
+          <div class="switches" role="group" aria-label="Proposition">
+            <button data-version="compact" aria-pressed="true">
+              Volume compact</button
+            ><button data-version="volume" aria-pressed="false">
+              Volume initial</button
+            ><button data-version="cadence" aria-pressed="false">
+              Cadence
+            </button>
+          </div>
+          <div class="switches">
+            <select id="view" aria-label="Écran">
+              <option value="catalogue">Catalogue</option>
+              <option value="studio">Studio</option>
+              <option value="atelier">Atelier</option></select
+            ><select id="size" aria-label="Format et apparence">
+              <option value="desktop">Bureau · sombre</option>
+              <option value="clair">Bureau · clair</option>
+              <option value="mobile">Mobile · sombre</option>
+              <option value="mobile-clair">Mobile · clair</option>
+              <option value="tablette">Tablette · sombre</option>
+            </select>
+          </div>
+        </div>
+        <figure class="stage">
+          <div class="canvas" id="canvas">
+            <img
+              id="shot"
+              src="vues/compact-catalogue-desktop.jpg"
+              alt="Volume compact, catalogue sur bureau"
+            />
+          </div>
+          <figcaption>
+            <span id="caption" aria-live="polite"
+              >Volume compact · Catalogue · 1 440 × 900</span
+            ><a id="full" href="vues/compact-catalogue-desktop.jpg"
+              >Capture originale</a
+            ><a id="try" href="compact.html?apparence=sombre"
+              >Essayer cette proposition</a
+            >
+          </figcaption>
+        </figure>
+      </section>
+      <section class="block columns">
+        <div>
+          <h2>À portée du premier écran</h2>
+          <p>
+            Nombre de prompts entièrement visibles au chargement, en conservant
+            les titres et les résultats attendus.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Fenêtre</th>
+                <th>Volume initial</th>
+                <th>Cadence</th>
+                <th>Compact</th>
+              </tr>
+            </thead>
+            <tbody id="metrics">
+              @@DENSITY@@
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h2>Du passage au champ</h2>
+          <p>
+            Dans le studio, choisissez « Demande » dans le document, modifiez sa
+            valeur, puis utilisez « Voir dans le document ». Sur téléphone, le
+            champ et le texte occupent chacun la largeur disponible.
+          </p>
+          <div class="links">
+            <a href="compact.html?apparence=sombre#studio/p-017"
+              >Ouvrir le studio</a
+            ><a href="compact.html?apparence=sombre#atelier"
+              >Essayer l’Atelier</a
+            >
+          </div>
+          <p>
+            Dans l’Atelier, sélectionnez « l’équipe produit », nommez ce champ «
+            Destinataire » et essayez « le support ».
+          </p>
+        </div>
+      </section>
+      <section class="block">
+        <h2>Deux passages au studio</h2>
+        <p>
+          Essayez les deux transitions sur la même carte. Le raccord direct
+          place immédiatement le focus dans le studio. L’objet retrouve sa
+          position dans son logement. Le diaphragme referme l’image source avant
+          d’ouvrir le document.
+        </p>
+        <div class="links">
+          <a href="compact.html?apparence=sombre">Essayer le raccord direct</a
+          ><a href="compact.html?apparence=sombre&amp;transition=diaphragme"
+            >Essayer le diaphragme</a
+          >
+        </div>
+        @@VIDEOS@@
+      </section>
+      <section class="block columns">
+        <div>
+          <h2>Un objet par identifiant</h2>
+          <p>
+            À la construction, l’identifiant public choisit une famille de
+            formes, une finition, une teinte et une orientation. Le navigateur
+            reçoit une image transparente et anime son reflet au pointeur.
+          </p>
+          <p>
+            Ces trois identifiants de démonstration sont absents du catalogue.
+            Le même identifiant reproduit le même objet.
+          </p>
+          <div class="samples">
+            <img
+              id="sample-image"
+              src="materials/p-018.webp"
+              width="94"
+              height="94"
+              alt=""
+            />
+            <div>
+              <p id="sample-label" aria-live="polite"></p>
+              <div
+                class="examples"
+                role="group"
+                aria-label="Identifiant simulé"
+              ></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h2>Avec ou sans matière</h2>
+          <p>
+            Les titres, les signets, le nombre de champs et les catégories
+            conservent leurs repères quand vous masquez les objets. Vous pouvez
+            aussi régler leur affichage dans les préférences.
+          </p>
+          <div class="links">
+            <a href="compact.html?apparence=sombre&amp;objets=0"
+              >Essayer sans objets</a
+            ><a href="etats/sans-objets.jpg">Voir la capture</a>
+          </div>
+        </div>
+      </section>
+      <section class="block">
+        <h2>États et vérifications</h2>
+        <details>
+          <summary>Ouvrir les captures des contrôles</summary>
+          <ul class="state-list" id="states"></ul>
+        </details>
+        @@EVIDENCE@@
+      </section>
+    </main>
+    <footer>Prototype local · Proposition de layout en cours de revue</footer>
+    <script>
+      const q = (s) => document.querySelector(s);
+      const labels = {
+        compact: 'Volume compact',
+        volume: 'Volume initial',
+        cadence: 'Cadence',
+      };
+      let version = 'compact';
+      const render = () => {
+        const size = q('#size').value,
+          screen = q('#view').value,
+          phone = size.startsWith('mobile'),
+          tablet = size === 'tablette';
+        const file = 'vues/' + version + '-' + screen + '-' + size + '.jpg';
+        const dimensions = phone
+          ? '390 × 844'
+          : tablet
+            ? '820 × 1 180'
+            : '1 440 × 900';
+        const caption =
+          labels[version] +
+          ' · ' +
+          q('#view').selectedOptions[0].text +
+          ' · ' +
+          dimensions;
+        q('#canvas').className =
+          'canvas' + (phone ? ' phone' : tablet ? ' tablet' : '');
+        q('#shot').src = file;
+        q('#shot').alt = caption;
+        q('#caption').textContent = caption;
+        q('#full').href = file;
+        q('#try').href =
+          version +
+          '.html' +
+          (version === 'compact'
+            ? '?apparence=' + (size.includes('clair') ? 'clair' : 'sombre')
+            : '') +
+          {
+            studio: '#studio/p-017',
+            atelier: '#atelier',
+            catalogue: '#catalogue',
+          }[screen];
+        document
+          .querySelectorAll('[data-version]')
+          .forEach((button) =>
+            button.setAttribute(
+              'aria-pressed',
+              String(button.dataset.version === version),
+            ),
+          );
+      };
+      document.querySelectorAll('[data-version]').forEach((button) =>
+        button.addEventListener('click', () => {
+          version = button.dataset.version;
+          render();
+        }),
+      );
+      q('#size').onchange = render;
+      q('#view').onchange = render;
+      const samples = '@@SAMPLES@@';
+      const choose = (id) => {
+        const entry = samples.find((sample) => sample.id === id);
+        q('#sample-image').src = entry.src;
+        q('#sample-label').textContent = entry.name;
+        q('.examples')
+          .querySelectorAll('button')
+          .forEach((button) =>
+            button.setAttribute(
+              'aria-pressed',
+              String(button.textContent === id),
+            ),
+          );
+      };
+      samples.forEach((sample) => {
+        const button = document.createElement('button');
+        button.textContent = sample.id;
+        button.onclick = () => choose(sample.id);
+        q('.examples').append(button);
+      });
+      choose(samples[0].id);
+      const states = {
+        'favoris-vides': 'Favoris vides',
+        favori: 'Un favori enregistré',
+        filtre: 'Catégorie sélectionnée',
+        vide: 'Recherche sans résultat',
+        preferences: 'Préférences',
+        copie: 'Copie confirmée',
+        'copie-manuelle': 'Copie refusée, sélection manuelle',
+        'champ-mobile': 'Champ actif sur téléphone',
+        'atelier-initial': 'Liaison indisponible avant la sélection',
+        'atelier-selection': 'Liaison prête',
+      };
+      for (const [id, title] of Object.entries(states)) {
+        const li = document.createElement('li'),
+          a = document.createElement('a');
+        a.textContent = title;
+        a.href = 'etats/' + id + '.jpg';
+        li.append(a);
+        q('#states').append(li);
+      }
+    </script>
+  </body>
+</html>

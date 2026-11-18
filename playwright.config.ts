@@ -10,9 +10,10 @@ export default defineConfig({
     locale: 'fr-FR',
   },
   webServer: {
-    command: 'pnpm preview:worker --port 4387',
+    command:
+      'node e2e/build-fixtures.ts && pnpm preview:worker --port 4387 --assets .wrangler/e2e-dist --persist-to .wrangler/e2e-state',
     url: 'http://127.0.0.1:4387',
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 60000,
   },
 });

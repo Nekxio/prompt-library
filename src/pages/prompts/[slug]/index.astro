@@ -1,0 +1,465 @@
+---
+import type { GetStaticPaths } from 'astro';
+import FavoriteButton from '../../../components/FavoriteButton.astro';
+import FeedbackToast from '../../../components/FeedbackToast.astro';
+import Icon from '../../../components/Icon.astro';
+import PromptCopyButton from '../../../components/PromptCopyButton.astro';
+import PromptPreview from '../../../components/PromptPreview.astro';
+import SourceFields from '../../../components/SourceFields.astro';
+import Shell from '../../../layouts/Shell.astro';
+import { getPrompts, type Prompt } from '../../../lib/catalog';
+import { describeMissingFields } from '../../../lib/preparation';
+import { buildSuggestionUrl } from '../../../lib/suggestions';
+import { categories } from '../../../lib/taxonomy';
+import {
+  choiceLabel,
+  renderTemplate,
+  requiresAnswer,
+  type TemplatePart,
+} from '../../../lib/template';
+import { describeSkillLink } from '../../../lib/skill-links';
+import ExternalLink from '../../../components/ExternalLink.astro';
+import '../../../styles/prompt.css';
+
+export const getStaticPaths = (async () =>
+  (await getPrompts()).map((prompt) => ({
+    params: { slug: prompt.slug },
+    props: { prompt },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  prompt: Prompt;
+}
+const { prompt } = Astro.props;
+const { title, descriptionParagraphs, fields, id, version, example } = prompt;
+const { skills = [], recommendedModels } = prompt;
+const skillLinks = skills.map((skill) => {
+  const source = skill.url
+    ? describeSkillLink(skill.name, skill.url)
+    : undefined;
+  return {
+    ...skill,
+    source,
+    command: skill.installation?.command ?? source?.command,
+  };
+});
+const hasSkillCommands = skillLinks.some(({ command }) => command);
+const skillsToInclude = skills.filter(
+  ({ includeInPrompt }) => includeInPrompt !== false,
+);
+const skillInstructions: TemplatePart[] = [
+  {
+    kind: 'text',
+    text: '### Skills à utiliser\n\nUtilise les skills suivants lorsqu’ils s’appliquent à la tâche.\n\n',
+  },
+  ...skillsToInclude.flatMap(({ name, when }): TemplatePart[] => [
+    { kind: 'text', text: '- ' },
+    { kind: 'text', text: name, skillName: true },
+    { kind: 'text', text: ` — ${when}\n` },
+  ]),
+  {
+    kind: 'text',
+    text: '\nSi un skill recommandé est indisponible, utilise un équivalent disponible qui convient à la tâche. Si aucun ne convient, suis le prompt directement et signale toute étape qui exige la capacité manquante.\n\n',
+  },
+];
+const template = skillsToInclude.length
+  ? {
+      ...prompt.template,
+      parts: [...skillInstructions, ...prompt.template.parts],
+    }
+  : prompt.template;
+const recommendations = [
+  { family: 'GPT', recommendation: recommendedModels?.gpt },
+  { family: 'Claude', recommendation: recommendedModels?.claude },
+].flatMap(({ family, recommendation }) =>
+  recommendation ? [{ family, ...recommendation }] : [],
+);
+const suggestionUrl = buildSuggestionUrl(title, prompt.url, {
+  repository:
+    import.meta.env.PUBLIC_GITHUB_REPOSITORY_URL ??
+    'https://github.com/Nekxio/prompt-library',
+  site: import.meta.env.PUBLIC_SITE_URL ?? Astro.site?.origin,
+});
+const category = categories.find(({ id }) => id === prompt.category)!;
+const commandField = fields.find((field) => field.commandTabs);
+const formFields = fields.filter((field) => !field.commandTabs);
+const responseCount = fields.filter(requiresAnswer).length;
+const hasOptionalAnswers = fields.some(
+  ({ optionalPrefix }) => optionalPrefix !== undefined,
+);
+const hasOptions = responseCount < fields.length;
+const initialPreview = renderTemplate(template, {});
+const copyNotice = describeMissingFields(initialPreview.invalidFields.length);
+---
+
+<Shell title={title} description={descriptionParagraphs.join(' ')}>
+  <main
+    id="main-content"
+    class="container prompt-page"
+    tabindex="-1"
+    data-prompt={JSON.stringify({ id, version, template })}
+  >
+    <div class="prompt-topline">
+      <a class="catalog-return" data-catalog-return href="/">
+        <Icon name="arrow-left" /> Retour au catalogue
+      </a>
+      <nav class="prompt-jumps" aria-label="Préparer le prompt">
+        {fields.length > 0 && (
+          <a class="jump-link" href="#champs">
+            <Icon name="arrow-down" size={16} /> Aller aux champs
+          </a>
+        )}
+        <a class="jump-link" href="#apercu">
+          <Icon name="arrow-down" size={16} /> Aller à l’aperçu
+        </a>
+      </nav>
+    </div>
+    <div class="prompt-overview">
+      <header class="prompt-heading">
+        <h1>{title}</h1>
+        <p class="prompt-lead">{descriptionParagraphs[0]}</p>
+        {descriptionParagraphs.length > 1 && (
+          <details class="usage-notes">
+            <summary>Conseils d’utilisation</summary>
+            {descriptionParagraphs.slice(1).map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </details>
+        )}
+        <div class="prompt-meta">
+          <span class="category-tag">
+            <Icon name={category.id} /> {category.label}
+          </span>
+          <FavoriteButton promptId={id} />
+        </div>
+      </header>
+
+      {(skills.length > 0 || recommendations.length > 0) && (
+        <details class="guidance-disclosure" open>
+          <summary>
+            {skills.length && recommendations.length
+              ? 'Skills et modèles conseillés'
+              : skills.length
+                ? 'Skills conseillés'
+                : 'Modèles conseillés'}{' '}
+            <Icon name="chevron-down" size={16} />
+          </summary>
+          <div class="prompt-guidance">
+            {skills.length > 0 && (
+              <section aria-labelledby="useful-skills">
+                <h2
+                  id="useful-skills"
+                  class:list={[!recommendations.length && 'sr-only']}
+                >
+                  Skills utiles
+                </h2>
+                <ul class="skill-list" role="list">
+                  {skillLinks.map((skill) => {
+                    const { name, url, source, command, installation } = skill;
+                    const sourceLabel = source?.site
+                      ? `Voir ${name} sur ${source.site}`
+                      : `Voir le skill ${name}`;
+                    return (
+                      <li class="skill-entry">
+                        <h3>{name}</h3>
+                        {(url || command) && (
+                          <div class="skill-actions">
+                            {url && (
+                              <ExternalLink
+                                class="btn btn-ghost btn-xs btn-square"
+                                href={url}
+                                title={sourceLabel}
+                                aria-label={sourceLabel}
+                              >
+                                <Icon name="arrow-up-right" size={16} />
+                              </ExternalLink>
+                            )}
+                            {command && (
+                              <button
+                                type="button"
+                                class="btn btn-ghost btn-xs btn-square"
+                                data-copy-skill
+                                hidden
+                                title="Copier la commande d’installation"
+                                aria-label={`Copier la commande pour ${name}`}
+                              >
+                                <Icon
+                                  name={installation ? 'copy' : 'terminal'}
+                                  size={16}
+                                />
+                              </button>
+                            )}
+                          </div>
+                        )}
+                        {command && (
+                          <>
+                            <code
+                              class="skill-command"
+                              data-skill-command
+                              hidden={!installation}
+                            >
+                              {command}
+                            </code>
+                            <p
+                              class="skill-feedback sr-only"
+                              role="status"
+                              data-skill-status
+                            ></p>
+                          </>
+                        )}
+                        {installation && (
+                          <ol class="skill-installation">
+                            {installation.steps.map((step) => (
+                              <li>{step}</li>
+                            ))}
+                          </ol>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
+            {recommendations.length > 0 && (
+              <section aria-labelledby="recommended-models">
+                <h2
+                  id="recommended-models"
+                  class:list={[!skills.length && 'sr-only']}
+                >
+                  Modèles conseillés
+                </h2>
+                <dl>
+                  {recommendations.map(({ family, model, effort }) => (
+                    <div>
+                      <dt>{family}</dt>
+                      <dd>
+                        {model} · Effort {effort}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
+          </div>
+        </details>
+      )}
+    </div>
+
+    {example && (
+      <details class="collapse collapse-arrow prompt-example">
+        <summary class="collapse-title">Voir un exemple</summary>
+        <div class="collapse-content">
+          <dl>
+            <dt>Texte de départ</dt>
+            <dd>{example.input}</dd>
+            <dt>Résultat possible</dt>
+            <dd>{example.output}</dd>
+          </dl>
+        </div>
+      </details>
+    )}
+
+    <noscript>
+      <p>
+        Sélectionnez le texte de l’aperçu et utilisez la commande Copier de
+        votre appareil.
+        {fields.length > 0 && ' Activez JavaScript pour renseigner les champs.'}
+      </p>
+    </noscript>
+    <div class="prompt-workspace">
+      {fields.length > 0 && (
+        <section class="fields-panel" aria-labelledby="champs">
+          <fieldset class="fieldset" disabled aria-describedby="draft-privacy">
+            <legend class="fieldset-legend">
+              <h2 id="champs" tabindex="-1">
+                {hasOptions ? 'Champs du prompt' : 'Champs à remplir'}
+              </h2>
+            </legend>
+            <p class="field-requirement">
+              {hasOptionalAnswers
+                ? 'Les champs facultatifs peuvent rester vides.'
+                : !hasOptions
+                  ? 'Vous pouvez compléter les champs ici ou après avoir copié le prompt.'
+                  : responseCount > 0
+                    ? 'Vous pouvez compléter les champs ici ou après la copie. Les cases à cocher sont facultatives.'
+                    : 'Cochez les options que vous souhaitez inclure.'}
+            </p>
+
+            <div class="field-list">
+              {formFields.map((field) => {
+                if (field.repeatable) return <SourceFields field={field} />;
+                const { name, label, help, checkedText, choices } = field;
+                const fieldId = `field-${name}`;
+                const helpId = help ? `${fieldId}-help` : undefined;
+                if (checkedText !== undefined) {
+                  return (
+                    <div class="prompt-field prompt-option">
+                      <input
+                        type="checkbox"
+                        class="checkbox"
+                        id={fieldId}
+                        name={name}
+                        data-field
+                        aria-describedby={helpId}
+                      />
+                      <label for={fieldId}>{label}</label>
+                      {help && (
+                        <p id={helpId} class="field-help">
+                          {help}
+                        </p>
+                      )}
+                    </div>
+                  );
+                }
+                return (
+                  <div class="prompt-field">
+                    <label for={fieldId}>{label}</label>
+                    {help && (
+                      <p id={helpId} class="field-help">
+                        {help}
+                      </p>
+                    )}
+                    {choices ? (
+                      <select
+                        class="select"
+                        id={fieldId}
+                        name={name}
+                        data-field
+                        aria-describedby={helpId}
+                      >
+                        <option value="">
+                          {field.optionalPrefix === undefined
+                            ? 'Choisir une option'
+                            : (field.emptyChoiceLabel ?? 'Aucune')}
+                        </option>
+                        {choices.map((choice) => (
+                          <option value={choice}>
+                            {choiceLabel(field, choice)}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <textarea
+                        class="textarea"
+                        id={fieldId}
+                        name={name}
+                        data-field
+                        rows={3}
+                        autocomplete="off"
+                        aria-describedby={helpId}
+                      ></textarea>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            <div class="field-tools">
+              {responseCount > 0 && (
+                <span class="field-progress" data-progress></span>
+              )}
+              <button class="btn btn-ghost" data-reset type="button" hidden>
+                <Icon name="eraser" /> Effacer les réponses
+              </button>
+              <button class="btn btn-ghost" type="button" data-undo hidden>
+                <Icon name="undo" /> Annuler l’effacement
+              </button>
+              <p class="draft-feedback" data-draft-status role="status"></p>
+            </div>
+            <p class="field-privacy" id="draft-privacy">
+              Vos réponses restent dans cet onglet.{' '}
+              <a class="link" href="/confidentialite/#stockage-local">
+                Politique de confidentialité
+              </a>
+            </p>
+          </fieldset>
+        </section>
+      )}
+
+      <div class="preview-column">
+        <section class="preview-panel" aria-labelledby="apercu">
+          <div class="panel-heading">
+            <h2 id="apercu" tabindex="-1">
+              Aperçu du prompt
+            </h2>
+          </div>
+          {commandField && (
+            <PromptPreview
+              parts={initialPreview.parts}
+              commandField={commandField}
+              markdown
+            />
+          )}
+          <div class="prompt-actions">
+            <p id="copy-remaining" class="copy-remaining" hidden={!copyNotice}>
+              {copyNotice}
+            </p>
+            {!commandField && (
+              <PromptCopyButton
+                describedBy={copyNotice ? 'copy-remaining' : undefined}
+              />
+            )}
+            <button class="btn btn-ghost" type="button" data-retouch hidden>
+              <Icon name="redaction" /> Modifier le texte
+            </button>
+            <button
+              class="btn btn-ghost"
+              type="button"
+              data-cancel-retouch
+              hidden
+            >
+              <Icon name="undo" /> Annuler la modification
+            </button>
+            <p role="status" class="copy-feedback" data-copy-status></p>
+            <button
+              class="btn btn-ghost"
+              type="button"
+              data-select-preview
+              hidden
+            >
+              Sélectionner le texte de l’aperçu
+            </button>
+          </div>
+          {!commandField && (
+            <PromptPreview parts={initialPreview.parts} markdown />
+          )}
+          <div class="prompt-field retouch-panel" data-retouch-panel hidden>
+            <label for="retouched-text">Texte à copier</label>
+            <p class="field-help" id="retouch-help">
+              Annulez la modification pour retrouver vos champs. Ce texte
+              modifié disparaît au rechargement.
+            </p>
+            <textarea
+              class="textarea"
+              id="retouched-text"
+              aria-describedby="retouch-help"
+              autocomplete="off"
+              rows={12}
+              data-retouch-text
+            ></textarea>
+          </div>
+          <div class="preview-links">
+            {fields.length > 0 && (
+              <a class="jump-link" href="#champs">
+                <Icon name="arrow-up" size={16} /> Revenir aux champs
+              </a>
+            )}
+            <a href={prompt.rawUrl}>
+              <Icon name="file" /> Ouvrir le modèle en texte brut
+            </a>
+            {suggestionUrl && (
+              <ExternalLink href={suggestionUrl}>
+                Suggérer une modification sur GitHub{' '}
+                <Icon name="arrow-up-right" />
+              </ExternalLink>
+            )}
+          </div>
+        </section>
+      </div>
+    </div>
+    {(fields.length > 0 || hasSkillCommands) && <FeedbackToast />}
+  </main>
+</Shell>
+
+<script>
+  import '../../../scripts/prompt-page';
+</script>

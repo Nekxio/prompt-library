@@ -1,0 +1,198 @@
+.workshop-space {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--gap-4);
+}
+
+.workshop .field-list {
+  margin-block-start: var(--gap-2);
+}
+
+.workshop .prompt-field .input {
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  border-color: var(--field-border);
+  background: var(--field-surface);
+  color: var(--color-base-content);
+  font: inherit;
+  box-shadow: none;
+}
+
+.workshop .prompt-field textarea[rows='2'] {
+  min-block-size: 4.5rem;
+}
+
+.workshop-field-controls,
+.workshop-metadata {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: start;
+  gap: var(--gap-2);
+}
+
+.workshop-trial h3 {
+  margin-block-start: var(--gap-3);
+  margin-block-end: var(--gap-1);
+  font-size: var(--type-body);
+  font-weight: 650;
+}
+
+.workshop-trial .prompt-preview {
+  max-block-size: min(20rem, 45vh);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.workshop-export {
+  margin-block-start: var(--gap-4);
+  padding-block-start: var(--gap-3);
+  border-block-start: 1px solid var(--line);
+}
+
+.workshop-metadata {
+  max-inline-size: 54rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block-start: var(--gap-3);
+}
+
+.workshop-feedback {
+  font-size: var(--type-small-body);
+}
+
+.workshop-feedback:not(:empty) {
+  margin-block-start: var(--gap-1);
+}
+
+.workshop-feedback[data-error] {
+  margin-block-start: 0;
+  color: var(--color-error);
+}
+
+.workshop .prompt-field [aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+@media (max-width: 52rem) {
+  .workshop-space {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 35rem) {
+  .workshop-metadata {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.workshop-heading {
+  margin-block: 0.75rem 1.5rem;
+}
+.workshop-steps {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(1rem, 4vw, 4rem);
+  padding-block: 0.3rem;
+  border-block-start: 1px solid var(--line);
+}
+.workshop-steps a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  font-size: var(--type-small-body);
+  font-weight: 550;
+}
+.workshop-steps span {
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+}
+.workshop-space {
+  margin-block-start: 0.2rem;
+}
+.source-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  justify-content: space-between;
+}
+.example-trigger {
+  padding-block: 0.35rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: var(--color-primary);
+  font-size: var(--type-small-body);
+}
+.workshop-trial {
+  background: var(--color-base-200);
+  padding: var(--panel-inset);
+  border-block-start: 3px solid var(--color-base-content);
+}
+.workshop-specimen {
+  background: var(--field-surface);
+  padding: var(--panel-inset);
+  margin-block-start: 1rem;
+  border: 1px solid var(--line);
+}
+.workshop-specimen figcaption {
+  color: var(--color-secondary);
+  font-size: var(--type-caption);
+}
+.workshop-specimen p {
+  font: 480 clamp(1.6rem, 2.7vw, 2.45rem)/1.18 var(--font-display);
+  margin-block: 0.85rem;
+}
+.workshop-specimen mark,
+.passage-link q {
+  color: var(--color-accent-content);
+  background: var(--color-accent);
+  padding-inline: 0.12em;
+  box-decoration-break: clone;
+}
+.specimen-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--print-green);
+}
+.specimen-field code {
+  font: 500 var(--type-small-body)/1.5 var(--font-mono);
+}
+#workshop-associations h3 {
+  font: 550 var(--type-small-body)/1.5 var(--font-sans);
+}
+.passage-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  max-inline-size: 100%;
+  min-block-size: 36px;
+  padding-block: 0.35rem;
+  font-size: var(--type-small-body);
+  text-align: start;
+}
+.passage-link q {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.passage-link span {
+  font-weight: 550;
+}
+.passage-link svg {
+  align-self: center;
+  color: var(--color-secondary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #workshop-associations:not([hidden]) {
+    animation: set-passage var(--motion-reveal) var(--ease-settle);
+  }
+}
+@keyframes set-passage {
+  from {
+    clip-path: inset(0 55% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

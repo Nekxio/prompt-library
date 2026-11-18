@@ -1,0 +1,29 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "files": ["design/studio-lab/studio.css"],
+        "createdAt": "2026-12-01T12:35:11.251Z",
+        "reason": "Agent: DESIGN.md specifies Instrument Sans for the approved Volume body typography."
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "files": ["design/studio-lab/studio.css"],
+        "createdAt": "2026-12-01T12:35:17.046Z",
+        "reason": "Agent: DESIGN.md records Geist as the body face for the existing Cadence study."
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "files": ["design/studio-lab/studio.css"],
+        "createdAt": "2026-12-01T12:35:17.192Z",
+        "reason": "Agent: DESIGN.md specifies Geist Mono for technical text in the approved Volume design."
+      }
+    ]
+  }
+}

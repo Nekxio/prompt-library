@@ -1,16 +1,101 @@
 ---
+import SiteHead from '../components/SiteHead.astro';
+import { getPrompts } from '../lib/catalog';
+import { readVolumeIcons } from '../../design/studio-lab/icons.ts';
+import { profileFor } from '../../design/studio-lab/materials.ts';
+import 'daisyui/components/button.css';
+import 'daisyui/components/kbd.css';
+import 'daisyui/components/input.css';
+import 'daisyui/components/link.css';
+import '../../design/studio-lab/studio.css';
+import '../../design/studio-lab/compact.css';
+
+const catalogue = await getPrompts();
+const icons = await readVolumeIcons();
+const profiles = Object.fromEntries(
+  [...catalogue.map(({ id }) => id), 'atelier'].map((id) => [
+    id,
+    { accent: profileFor(id).accent, src: '/matieres/' + id + '.webp' },
+  ]),
+);
+const json = (value: unknown) =>
+  JSON.stringify(value).replaceAll('<', '\\u003c');
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="fr" data-concept="compact" data-site>
+  <head>
+    <SiteHead
+      title="Catalogue · Volume"
+      description="Trouvez un prompt, adaptez ses paramètres et copiez le document préparé."
+    />
+  </head>
+  <body>
+    <a class="skip" href="#workspace">
+      Aller au contenu
+    </a>
+    <div id="shell">
+      <main id="workspace" tabindex="-1">
+        <h1>Catalogue de prompts</h1>
+        <ul>
+          {catalogue.map(({ title, url }) => (
+            <li>
+              <a href={url}>{title}</a>
+            </li>
+          ))}
+        </ul>
+        <a href="/atelier/">Composer un modèle</a>
+      </main>
+    </div>
+    <dialog id="settings" aria-labelledby="prefs-title"></dialog>
+    <p
+      id="announce"
+      class="visually-hidden"
+      role="status"
+      aria-live="polite"
+    ></p>
+    <footer class="volume-footer">
+      <a href="/catalogue/">Fiches détaillées</a>
+      <a href="/atelier/" data-workshop-export>
+        Exporter un modèle
+      </a>
+      <a href="/mentions-legales/">Mentions légales</a>
+      <a href="/confidentialite/">Politique de confidentialité</a>
+      <a href="/confidentialite/#contact">Contact</a>
+      <a href="/catalog.json">Catalogue JSON</a>
+    </footer>
+    <script
+      type="application/json"
+      id="catalog-data"
+      set:html={json({ catalogue, icons })}
+    ></script>
+    <script
+      type="application/json"
+      id="material-profiles"
+      set:html={json(profiles)}
+    ></script>
+    <script>
+      window.loadVolumeWorkshop = async () => {
+        const workshop = await import('../../design/studio-lab/workshop');
+        window.PromptStudioWorkshop = workshop;
+        return workshop;
+      };
+      await import('../../design/studio-lab/app');
+    </script>
+  </body>
 </html>
+<style>
+  .volume-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem 1.4rem;
+    max-width: 76rem;
+    margin: 2rem auto;
+    padding: 0 24px;
+    font-size: 0.8125rem;
+  }
+  .volume-footer a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+</style>

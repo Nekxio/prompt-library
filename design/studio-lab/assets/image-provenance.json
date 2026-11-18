@@ -1,0 +1,89 @@
+{
+  "usage": "Original art for the Volume and Cadence prototype concepts. Cropped from three generated contact sheets.",
+  "generations": [
+    {
+      "sheet": "volume-a",
+      "source": "OpenAI ImageGen",
+      "sourcePixels": [1536, 1024],
+      "prompt": "Create one landscape 3:2 opaque image containing a precise 2×2 contact sheet of FOUR different museum-quality commercial macro photographs. Four equal edge-to-edge rectangular 3:2 photographs meet at exactly 50% of width and height. No gutters, dividers, frames around the photographs, labels, letters, grid marks, typography or graphics. Each composition has one tactile object, completely inside its tile with generous breathing room on all sides. Each is a still life on a richly colored seamless floor whose fine bead-blasted finish catches directional grazing light. Dramatic but clean studio product photography, very shallow surface roughness, generous hard-soft sculpted shadow, carefully chamfered machined metal, directional edge reflections. Aperture f/8 precision, premium industrial design, distinct composition in each tile. TOP LEFT a single architectural square framing aperture made from a thick cut and sharply notched orange-red anodized aluminum beam on a dark ember-colored surface, seen in three-quarter elevation, a saturated vermilion grazing reflection through the middle. TOP RIGHT three slim ultramarine architectural plates stepping away from the viewer on a royal-blue plane, thinner bevels catching luminous cobalt. BOTTOM LEFT two broad emerald and mirror-chrome bent metal blades facing each other at different heights, their concave faces reflecting jade, on a rich deep green plane. BOTTOM RIGHT a thick faceted violet optical magnifier lens or cylindrical prism half embedded in indigo, translucent edges with delicate spectral dispersion on a violet ground. Every still is physically lit, intentional, collectible; do not make a pack of app icons. Actual photographs, no UI, no lettering.",
+      "assets": [
+        {
+          "file": "p-017.webp",
+          "sourcePixelRect": [2, 2, 764, 508],
+          "width": 640,
+          "height": 426
+        },
+        {
+          "file": "p-010.webp",
+          "sourcePixelRect": [770, 2, 764, 508],
+          "width": 640,
+          "height": 426
+        },
+        {
+          "file": "p-011.webp",
+          "sourcePixelRect": [2, 514, 764, 508],
+          "width": 640,
+          "height": 426
+        },
+        {
+          "file": "p-012.webp",
+          "sourcePixelRect": [770, 514, 764, 508],
+          "width": 640,
+          "height": 426
+        }
+      ]
+    },
+    {
+      "sheet": "volume-b",
+      "source": "OpenAI ImageGen",
+      "sourcePixels": [1536, 1024],
+      "prompt": "Deliver an opaque landscape 3:2 contact sheet of four equally sized, completely separate, edge-to-edge rectangular 3:2 photographic still lifes. Exact 2 by 2 with axes at 50% width and height, absolutely no gutters or white borders, no text nor lettering. Product art direction: physical machined specimens, a medium-format macro lens in a high-end design studio, intense local surface color and broad grazing highlights, controlled falloff, one distinctive floating or resting object per cell signed by a real cast shadow. Objects fully composed inside each panel with quiet margins, singular silhouettes, tactile bevels instead of symbolic drawings. TOP LEFT ruby to plum anodized rectangular bar: precisely interrupted in three offset fragments, each cut reveals a bright ruby cross section, dark oxblood work surface. TOP RIGHT strip of brushed iridescent cerise titanium folded in a striking asymmetric closed bend, highlights violet and hot rose on a plum-magenta sweep, minimal silhouette, no letters. BOTTOM LEFT three small tilted machined amber/gold blocks nesting on an acid ochre sunlit plane, precise joins and a diagonal shadow. BOTTOM RIGHT one solid swept teal turbine fin with a satin graphite spine and cyan-polished leading edge set in an arctic petrol colored floor, sculptural organic change of thickness. Artistic precision, bold object shape visible at small catalogue card sizes, soft shadows and a fine finishing grain; no generic clay icon, glows, UI, border, letters or watermarks.",
+      "assets": [
+        {
+          "file": "p-013.webp",
+          "sourcePixelRect": [2, 2, 764, 508],
+          "width": 640,
+          "height": 426
+        },
+        {
+          "file": "p-014.webp",
+          "sourcePixelRect": [770, 2, 764, 508],
+          "width": 640,
+          "height": 426
+        },
+        {
+          "file": "p-015.webp",
+          "sourcePixelRect": [2, 514, 764, 508],
+          "width": 640,
+          "height": 426
+        },
+        {
+          "file": "p-016.webp",
+          "sourcePixelRect": [770, 514, 764, 508],
+          "width": 640,
+          "height": 426
+        }
+      ]
+    },
+    {
+      "sheet": "cadence-duo",
+      "source": "OpenAI ImageGen",
+      "sourcePixels": [1536, 1024],
+      "prompt": "A 3:2 landscape frame is split horizontally exactly through its center into TWO edge-to-edge panoramic product photography plates, both 3:1. The two photographs touch directly with no border; no text, no URL, no labels. Each independent photograph has a clean nearly black anthracite negative-space LEFT HALF, and a single beautiful up-close sculptural study of folded engineered film at the RIGHT. The left 45 percent is deep near-black uninterrupted and almost flat, for a later UI title. Use tactile restraint, rich dark shadows, precision-polished edges under grazing strip lights. Top photograph: silvery optical film with three flowing asymmetrical folded planes and a brushed graphite back, intensely cobalt to electric-blue tint caressing the sharp diagonal edge, a clear wide ribbon on the right, no random particles. Bottom photograph: one folded spring-metal foil curling rightward with a ruby underface, a controlled pale-coral edge and hints of rose-pearl interference; acid copper shifts imperceptibly into cool silver in the shadow. Both should feel like premium high-resolution macro photography of tiny pieces of contemporary technology, strong scale ambiguity and immaculate cinematic craft. A single physical object per photograph; no buildings, letters, generic torus, abstract wallpaper, synthetic glowing outlines or gradients drawn onto a rectangle.",
+      "assets": [
+        {
+          "file": "cadence-blue.webp",
+          "sourcePixelRect": [2, 2, 1532, 508],
+          "width": 900,
+          "height": 298
+        },
+        {
+          "file": "cadence-coral.webp",
+          "sourcePixelRect": [2, 514, 1532, 508],
+          "width": 900,
+          "height": 298
+        }
+      ]
+    }
+  ]
+}

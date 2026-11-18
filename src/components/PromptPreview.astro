@@ -1,0 +1,85 @@
+---
+import { markdownPreview } from '../lib/markdown-preview';
+import {
+  choiceLabel,
+  type FieldDefinition,
+  type renderTemplate,
+} from '../lib/template';
+import Icon from './Icon.astro';
+import PromptCopyButton from './PromptCopyButton.astro';
+
+interface Props {
+  id?: string;
+  labelledBy?: string;
+  parts?: ReturnType<typeof renderTemplate>['parts'];
+  hidden?: boolean;
+  markdown?: boolean;
+  commandField?: FieldDefinition;
+}
+
+const {
+  id,
+  labelledBy,
+  parts = [],
+  hidden = false,
+  markdown = false,
+  commandField,
+} = Astro.props;
+const panelId = commandField ? 'command-preview' : id;
+const previewParts: ReturnType<typeof markdownPreview> = markdown
+  ? markdownPreview(parts)
+  : parts;
+---
+
+<div class:list={['mockup-code prompt-code', commandField && 'command-code']}>
+  {commandField ? (
+    <div class="command-toolbar">
+      <div
+        class="tabs tabs-border"
+        role="tablist"
+        aria-label={commandField.label}
+        aria-description={commandField.help}
+      >
+        {commandField.choices!.map((choice, index) => (
+          <button
+            type="button"
+            class="tab"
+            role="tab"
+            id={`command-tab-${index}`}
+            aria-selected={index === 0}
+            aria-controls={panelId}
+            tabindex={index === 0 ? 0 : -1}
+            name={commandField.name}
+            value={choice}
+            data-command-tab
+            disabled
+          >
+            {choiceLabel(commandField, choice)}
+          </button>
+        ))}
+      </div>
+      <PromptCopyButton compact />
+    </div>
+  ) : (
+    markdown && (
+      <div class="prompt-code-caption">
+        <Icon name="file" size={16} /> Markdown
+      </div>
+    )
+  )}
+  <pre
+    id={panelId}
+    class="prompt-preview"
+    role={commandField ? 'tabpanel' : 'region'}
+    aria-label={commandField || labelledBy ? undefined : 'Texte du prompt'}
+    aria-labelledby={commandField ? 'command-tab-0' : labelledBy}
+    data-prefix={commandField ? '›' : undefined}
+    tabindex="0"
+    data-preview
+    data-markdown={markdown || undefined}
+    hidden={hidden}
+  ><code>{previewParts.map(({ text, unresolved, syntax }) => {
+    const content = unresolved ? <mark>{text}</mark> : text;
+    return syntax ? <span class={`markdown-${syntax}`}>{content}</span> : content;
+  })}</code></pre>
+</div>

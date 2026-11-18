@@ -1,0 +1,192 @@
+---
+import Shell from '../layouts/Shell.astro';
+import CatalogIllustration from '../components/CatalogIllustration.astro';
+import FavoriteButton from '../components/FavoriteButton.astro';
+import Icon from '../components/Icon.astro';
+import { getPrompts } from '../lib/catalog';
+import { categories } from '../lib/taxonomy';
+import { formatCount } from '../lib/discovery';
+import '../styles/catalog.css';
+const prompts = await getPrompts();
+const publishedCategories = categories
+  .map((category) => ({
+    ...category,
+    count: prompts.filter((prompt) => prompt.category === category.id).length,
+  }))
+  .filter(({ count }) => count > 0);
+const navigation = [
+  { id: 'all' as const, label: 'Tous les prompts', count: prompts.length },
+  ...publishedCategories,
+];
+const categoryLabels = new Map(categories.map(({ id, label }) => [id, label]));
+const description =
+  'Choisissez un prompt, complétez les champs utiles et copiez le texte.';
+---
+
+<Shell title="Trouver un prompt" description={description}>
+  <main id="main-content" class="container catalog-page" tabindex="-1">
+    <header class="catalog-intro">
+      <div class="intro-copy">
+        <h1>Catalogue de prompts</h1>
+        <p>Adaptez votre prompt, puis copiez-le.</p>
+        <div class="input search-box" data-filter-ui hidden>
+          <Icon name="search" size={21} />
+          <label class="sr-only" for="search">
+            Rechercher un prompt
+          </label>
+          <input
+            id="search"
+            type="search"
+            autocomplete="off"
+            aria-keyshortcuts="Control+K Meta+K"
+            placeholder="Rechercher un prompt…"
+          />
+          <kbd class="kbd" aria-hidden="true" data-shortcut>
+            ⌘ K
+          </kbd>
+        </div>
+      </div>
+      <CatalogIllustration />
+    </header>
+
+    <div class="catalog-controls" data-filter-ui hidden>
+      <div class="category-buttons" role="group" aria-label="Catégories">
+        {navigation.map(({ id, label, count }) => (
+          <button
+            type="button"
+            class="btn btn-ghost category-button"
+            data-category={id === 'all' ? '' : id}
+            aria-pressed={id === 'all'}
+          >
+            <span>{label}</span>
+            <span class="category-count" aria-hidden="true">
+              {count}
+            </span>
+          </button>
+        ))}
+      </div>
+      <div class="mobile-category">
+        <label class="sr-only" for="mobile-category">
+          Catégorie
+        </label>
+        <select class="select" id="mobile-category">
+          <option value="">Tous les prompts</option>
+          {publishedCategories.map(({ id, label }) => (
+            <option value={id}>{label}</option>
+          ))}
+        </select>
+      </div>
+      <details class="saved-disclosure" data-saved>
+        <summary title="Favoris et dernier prompt copié">
+          <Icon name="bookmark" size={17} /> Mes favoris
+          <span class="sr-only"> et dernier prompt copié</span>{' '}
+          <Icon name="chevron-down" size={15} />
+        </summary>
+        <div class="catalog-shortcuts" data-shortcuts>
+          <p data-shortcuts-empty>
+            Marquez un prompt comme favori pour le retrouver ici. Le dernier
+            prompt copié y figure aussi.
+          </p>
+          <section aria-labelledby="favorites-title" data-favorites hidden>
+            <h2 id="favorites-title">Favoris enregistrés</h2>
+            <ul data-favorite-links></ul>
+          </section>
+          <section aria-labelledby="last-copied-title" data-last-copied hidden>
+            <h2 id="last-copied-title">Dernier prompt copié</h2>
+            <a data-last-copied-link></a>
+          </section>
+        </div>
+      </details>
+    </div>
+
+    <section class="catalog-results" aria-labelledby="results-title">
+      <div class="results-bar">
+        <h2 id="results-title">Répertoire</h2>
+        <span id="result-count" class="result-count">
+          {formatCount(prompts.length)}
+        </span>
+        <button
+          id="clear-top"
+          class="btn btn-ghost clear-filters"
+          type="button"
+          hidden
+        >
+          Effacer les filtres
+        </button>
+      </div>
+      <span class="sr-only" role="status" id="search-status"></span>
+      <div class="prompt-index">
+        {prompts.map(
+          ({
+            id,
+            url,
+            title,
+            aliases,
+            description,
+            descriptionParagraphs,
+            category,
+            body,
+            fields,
+          }) => (
+            <article
+              class="index-entry"
+              data-entry={JSON.stringify({
+                id,
+                title,
+                aliases,
+                description,
+                category,
+                body,
+              })}
+            >
+              <div class="entry-heading">
+                <h3>
+                  <a class="prompt-link" href={url}>
+                    {title}
+                  </a>
+                </h3>
+                <span class="entry-category">
+                  <Icon name={category} size={15} />
+                  {categoryLabels.get(category)}
+                </span>
+              </div>
+              <p>{descriptionParagraphs[0]}</p>
+              <span class="field-count">
+                {fields.length === 0
+                  ? 'Prêt à copier'
+                  : fields.length === 1
+                    ? '1 champ'
+                    : fields.length + ' champs'}
+              </span>
+              <FavoriteButton promptId={id} promptTitle={title} />
+              <span class="entry-open" aria-hidden="true">
+                <Icon name="move-right" size={21} />
+              </span>
+            </article>
+          ),
+        )}
+      </div>
+      <div class="empty-state" id="empty-state" hidden>
+        <Icon name="search" />
+        <h3>Aucun prompt trouvé</h3>
+        <p id="empty-message">Essayez une recherche avec un seul mot.</p>
+        <div class="empty-actions">
+          <button
+            id="broaden-search"
+            class="btn btn-primary"
+            type="button"
+            hidden
+          >
+            Rechercher dans toutes les catégories
+          </button>
+          <button id="clear-empty" class="btn btn-ghost" type="button">
+            Effacer les filtres
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</Shell>
+<script>
+  import '../scripts/catalog-page';
+</script>

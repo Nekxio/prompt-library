@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import drawer from '../assets/index-drawer.webp';
+---
+
+<div class="catalog-art" aria-hidden="true">
+  <Image
+    src={drawer}
+    alt=""
+    widths={[240, 480, 720, 960]}
+    sizes="(max-width: 640px) 25vw, (max-width: 1100px) 32vw, 320px"
+    priority
+  />
+</div>

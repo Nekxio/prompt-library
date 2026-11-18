@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import type { FieldDefinition } from '../lib/template';
+
+interface Props {
+  field: FieldDefinition;
+}
+const { name, label, help } = Astro.props.field;
+const firstId = `field-${name}-1`;
+const helpId = help ? `field-${name}-help` : undefined;
+---
+
+<fieldset
+  class="fieldset source-fields"
+  data-sources={name}
+  aria-describedby={helpId}
+>
+  <legend class="fieldset-legend">{label}</legend>
+  <div class="prompt-field mt-2">
+    {help && (
+      <p id={helpId} class="field-help">
+        {help}
+      </p>
+    )}
+    <div class="space-y-4" data-source-rows>
+      <div class="prompt-field" data-source-row>
+        <div class="panel-heading">
+          <label for={firstId}>Source 1</label>
+          <button type="button" class="btn btn-ghost" data-remove-source hidden>
+            Retirer
+          </button>
+        </div>
+        <textarea
+          class="textarea"
+          name={name}
+          id={firstId}
+          rows={2}
+          autocomplete="off"
+        ></textarea>
+      </div>
+    </div>
+    <button
+      type="button"
+      class="btn btn-ghost justify-self-start"
+      data-add-source
+    >
+      <Icon name="plus" /> Ajouter une source
+    </button>
+  </div>
+</fieldset>

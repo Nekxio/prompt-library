@@ -1,0 +1,255 @@
+---
+import ExternalLink from '../components/ExternalLink.astro';
+import Shell from '../layouts/Shell.astro';
+---
+
+<Shell
+  title="Politique de confidentialité"
+  description="Données de connexion, recherche et stockage dans le navigateur sur Prompt Library."
+>
+  <main id="main-content" class="container legal-page" tabindex="-1">
+    <div class="legal-copy">
+      <h1>Politique de confidentialité</h1>
+      <p>
+        L’éditeur de Prompt Library, <strong>Léo Hilaire</strong>, est
+        responsable des traitements réalisés pour le compte du catalogue. Vous
+        trouverez ses coordonnées dans la rubrique{' '}
+        <a class="link" href="#contact">
+          Contact et exercice des droits
+        </a>
+        .
+      </p>
+
+      <nav class="legal-nav" aria-label="Sommaire de la confidentialité">
+        <a class="link" href="#connexion">
+          Connexion
+        </a>
+        <a class="link" href="#recherche">
+          Recherche
+        </a>
+        <a class="link" href="#stockage-local">
+          Stockage local
+        </a>
+        <a class="link" href="#messages">
+          Messages
+        </a>
+        <a class="link" href="#contact">
+          Vos droits
+        </a>
+      </nav>
+      <section>
+        <h2 id="connexion" tabindex="-1">
+          Données de connexion
+        </h2>
+        <p>
+          Quand vous ouvrez une page ou un fichier du catalogue, votre
+          navigateur se connecte à{' '}
+          <a class="link" href="/mentions-legales/#hebergement">
+            l’hébergeur Cloudflare
+          </a>
+          . Les données de connexion comprennent notamment votre adresse IP,
+          l’adresse demandée, l’heure de la requête et des indications sur votre
+          navigateur. Elles servent à livrer les fichiers et à protéger l’accès
+          au catalogue. Ces traitements reposent sur l’intérêt légitime de
+          l’éditeur à rendre le catalogue disponible et à prévenir les abus.
+        </p>
+        <p>
+          Le catalogue est constitué de fichiers statiques. Son code ne
+          journalise pas les visites et n’exporte pas de journaux. Pour assurer
+          l’hébergement, Cloudflare traite les données de connexion pour le
+          compte de l’éditeur. Chez Cloudflare et ses{' '}
+          <ExternalLink
+            class="link"
+            href="https://www.cloudflare.com/gdpr/subprocessors/cloudflare-services/"
+          >
+            sous-traitants
+          </ExternalLink>
+          , l’accès est réservé aux personnes habilitées selon les besoins du
+          service.
+        </p>
+        <p>
+          <ExternalLink
+            class="link"
+            href="https://www.cloudflare.com/cloudflare-customer-dpa/"
+          >
+            L’accord de traitement de Cloudflare
+          </ExternalLink>{' '}
+          limite la conservation de ces données au temps nécessaire à
+          l’exécution du contrat, au plus tard jusqu’à la fin de celui-ci, sous
+          réserve d’obligations légales.
+        </p>
+        <p>
+          Si Workers Logs reçoit des journaux pour ce catalogue, Cloudflare les
+          conserve 3 jours sur le plan gratuit jusqu’au 30 novembre 2026. La
+          conservation passe à{' '}
+          <ExternalLink
+            class="link"
+            href="https://developers.cloudflare.com/observability/pricing/"
+          >
+            7 jours à compter du 1er décembre 2026
+          </ExternalLink>
+          . Les personnes habilitées sur le compte Cloudflare de l’éditeur
+          peuvent consulter ces journaux dans le tableau de bord.
+        </p>
+        <p>
+          Cloudflare traite aussi certaines données pour son propre compte,
+          notamment pour la sécurité de son réseau. Sa{' '}
+          <ExternalLink
+            class="link"
+            href="https://www.cloudflare.com/privacypolicy/"
+          >
+            politique de confidentialité
+          </ExternalLink>{' '}
+          décrit ces traitements. Les durées dépendent notamment de leur
+          finalité, de la nature des données et des obligations légales
+          applicables.
+        </p>
+        <p>
+          Des données de connexion peuvent être traitées hors de l’Espace
+          économique européen, notamment aux États-Unis. Pour les transferts
+          couverts vers les États-Unis, Cloudflare prévoit le recours au cadre
+          de protection des données UE–États-Unis. Pour les transferts vers un
+          pays sans décision d’adéquation applicable, cet accord prévoit des
+          clauses contractuelles types et, si nécessaire, des mesures
+          complémentaires. Vous pouvez demander une copie des garanties
+          applicables en contactant l’éditeur.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="recherche" tabindex="-1">
+          Recherche dans le catalogue
+        </h2>
+        <p>
+          Le navigateur filtre les résultats au fur et à mesure de votre saisie
+          et garde les mots recherchés dans cet onglet. L’adresse du catalogue
+          permet de partager la catégorie sélectionnée. Quand vous ouvrez un
+          ancien lien contenant des mots de recherche, Cloudflare reçoit
+          l’adresse demandée. Le catalogue ignore ces mots et les retire de
+          l’adresse affichée.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="stockage-local" tabindex="-1">
+          Stockage dans le navigateur
+        </h2>
+        <p>
+          Le catalogue utilise les stockages de votre navigateur pour mémoriser
+          votre apparence, vos favoris, le dernier prompt copié, votre brouillon
+          et votre retour dans la liste.
+        </p>
+        <dl>
+          <dt>Apparence</dt>
+          <dd>
+            Le choix d’une apparence claire, sombre ou système est enregistré
+            dans ce navigateur jusqu’à son remplacement ou à l’effacement des
+            données du site.
+          </dd>
+          <dt>Brouillon de prompt</dt>
+          <dd>
+            Les réponses servent à composer l’aperçu et restent dans le
+            navigateur pour la session de l’onglet. Avec « Effacer les réponses
+            », vous videz les champs et demandez la suppression du brouillon. Si
+            le navigateur la refuse, la fiche vous en informe et vous pouvez
+            réessayer. Si vous copiez le prompt, le résultat passe dans votre
+            presse-papiers. L’outil dans lequel vous le collez traite alors le
+            texte selon ses propres règles.
+          </dd>
+          <dt>Favoris et dernier prompt copié</dt>
+          <dd>
+            Seuls les identifiants des modèles sont enregistrés dans ce
+            navigateur. Vous pouvez retirer un favori sur sa fiche. Une nouvelle
+            copie remplace la précédente dans le catalogue. Effacer les données
+            du site supprime ces raccourcis.
+          </dd>
+          <dt>Retouches et atelier de création</dt>
+          <dd>
+            Les retouches et les réponses d’essai restent en mémoire dans la
+            page. La consigne et les liaisons de l’atelier sont conservées dans
+            le stockage de session de votre navigateur. Vous les retrouvez à
+            l’export et après actualisation, jusqu’à la fermeture de l’onglet.
+            Le fichier Markdown téléchargé contient le modèle vierge, avec les
+            passages fixes que vous avez conservés.
+          </dd>
+          <dt>Suggestion sur GitHub</dt>
+          <dd>
+            Quand le lien est disponible, il ouvre un brouillon sur GitHub avec
+            le titre du modèle et l’adresse publique de sa fiche. Vous
+            choisissez ce que vous écrivez sur GitHub et si vous envoyez la
+            suggestion.
+          </dd>
+          <dt>Retour au catalogue</dt>
+          <dd>
+            Pour retrouver la liste au retour depuis un prompt, le navigateur
+            garde la recherche et la position de défilement dans l’historique et
+            le stockage de session de l’onglet.
+          </dd>
+        </dl>
+      </section>
+
+      <section>
+        <h2 id="messages" tabindex="-1">
+          Messages à l’éditeur
+        </h2>
+        <p>
+          Si vous écrivez à l’adresse ci-dessous, l’éditeur utilisera votre
+          adresse e-mail, votre message et les pièces que vous joignez pour vous
+          répondre. La réponse aux messages repose sur son intérêt légitime à
+          traiter la demande. La réponse à une demande d’exercice de vos droits
+          relève des obligations prévues par le RGPD.
+        </p>
+        <p>
+          Les messages sont reçus par l’éditeur via iCloud Mail, fourni par
+          Apple Distribution International Limited (Irlande). L’éditeur conserve
+          les échanges le temps de traiter votre demande et d’en assurer le
+          suivi. Un message placé dans la corbeille d’iCloud Mail peut y rester
+          jusqu’à 30 jours.
+        </p>
+        <p>
+          Apple peut traiter des données hors de l’Espace économique européen,
+          notamment aux États-Unis. Dans son{' '}
+          <ExternalLink
+            class="link"
+            href="https://www.apple.com/fr/legal/privacy/fr-ww/"
+          >
+            engagement de confidentialité
+          </ExternalLink>
+          , Apple indique encadrer les transferts depuis cet espace par des
+          clauses contractuelles types et précise comment en demander une copie.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="contact" tabindex="-1">
+          Contact et exercice des droits
+        </h2>
+        <p>
+          Vous pouvez joindre l’éditeur à l’adresse{' '}
+          <a class="link" href="mailto:contact@leohilaire.com">
+            contact@leohilaire.com
+          </a>
+          .
+        </p>
+        <p>
+          Vous pouvez demander l’accès à vos données, leur rectification, leur
+          effacement ou la limitation de leur traitement, dans les conditions
+          prévues par le RGPD. Vous pouvez aussi vous opposer à un traitement
+          fondé sur l’intérêt légitime pour des raisons tenant à votre
+          situation. La portabilité concerne les traitements automatisés fondés
+          sur un contrat ou sur votre consentement.
+        </p>
+        <p>
+          Vous avez également le droit d’
+          <ExternalLink
+            class="link"
+            href="https://www.cnil.fr/fr/adresser-une-plainte"
+          >
+            adresser une réclamation à la CNIL
+          </ExternalLink>
+          .
+        </p>
+      </section>
+    </div>
+  </main>
+</Shell>

@@ -1,0 +1,597 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T19:38:24.315Z",
+  "title": "Prompt Library design system",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Vermilion action",
+        "tonalRamp": [
+          "oklch(0.15 0.0427 37.05)",
+          "oklch(0.26 0.0898 37.05)",
+          "oklch(0.38 0.141 37.05)",
+          "oklch(0.5 0.141 37.05)",
+          "oklch(0.62 0.141 37.05)",
+          "oklch(0.74 0.1048 37.05)",
+          "oklch(0.86 0.0564 37.05)",
+          "oklch(0.95 0.0201 37.05)"
+        ]
+      },
+      "primary-content": {
+        "role": "neutral",
+        "displayName": "Primary action label",
+        "tonalRamp": [
+          "oklch(0.15 0.0025 91.48)",
+          "oklch(0.26 0.0052 91.48)",
+          "oklch(0.38 0.0082 91.48)",
+          "oklch(0.5 0.0082 91.48)",
+          "oklch(0.62 0.0082 91.48)",
+          "oklch(0.74 0.0061 91.48)",
+          "oklch(0.86 0.0033 91.48)",
+          "oklch(0.95 0.0012 91.48)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Supporting ink",
+        "tonalRamp": [
+          "oklch(0.15 0.0054 119.5)",
+          "oklch(0.26 0.0113 119.5)",
+          "oklch(0.38 0.0177 119.5)",
+          "oklch(0.5 0.0177 119.5)",
+          "oklch(0.62 0.0177 119.5)",
+          "oklch(0.74 0.0132 119.5)",
+          "oklch(0.86 0.0071 119.5)",
+          "oklch(0.95 0.0025 119.5)"
+        ]
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Passage highlight",
+        "tonalRamp": [
+          "oklch(0.15 0.0086 65.76)",
+          "oklch(0.26 0.0181 65.76)",
+          "oklch(0.38 0.0284 65.76)",
+          "oklch(0.5 0.0284 65.76)",
+          "oklch(0.62 0.0284 65.76)",
+          "oklch(0.74 0.0211 65.76)",
+          "oklch(0.86 0.0114 65.76)",
+          "oklch(0.95 0.0041 65.76)"
+        ]
+      },
+      "accent-content": {
+        "role": "primary",
+        "displayName": "Terracotta ink",
+        "tonalRamp": [
+          "oklch(0.15 0.0371 38.83)",
+          "oklch(0.26 0.0779 38.83)",
+          "oklch(0.38 0.1224 38.83)",
+          "oklch(0.5 0.1224 38.83)",
+          "oklch(0.62 0.1224 38.83)",
+          "oklch(0.74 0.091 38.83)",
+          "oklch(0.86 0.049 38.83)",
+          "oklch(0.95 0.0175 38.83)"
+        ]
+      },
+      "base-100": {
+        "role": "neutral",
+        "displayName": "Index paper",
+        "tonalRamp": [
+          "oklch(0.15 0.0025 91.48)",
+          "oklch(0.26 0.0052 91.48)",
+          "oklch(0.38 0.0082 91.48)",
+          "oklch(0.5 0.0082 91.48)",
+          "oklch(0.62 0.0082 91.48)",
+          "oklch(0.74 0.0061 91.48)",
+          "oklch(0.86 0.0033 91.48)",
+          "oklch(0.95 0.0012 91.48)"
+        ]
+      },
+      "base-200": {
+        "role": "neutral",
+        "displayName": "Working sheet",
+        "tonalRamp": [
+          "oklch(0.15 0.0037 96.43)",
+          "oklch(0.26 0.0077 96.43)",
+          "oklch(0.38 0.0122 96.43)",
+          "oklch(0.5 0.0122 96.43)",
+          "oklch(0.62 0.0122 96.43)",
+          "oklch(0.74 0.009 96.43)",
+          "oklch(0.86 0.0049 96.43)",
+          "oklch(0.95 0.0017 96.43)"
+        ]
+      },
+      "base-content": {
+        "role": "neutral",
+        "displayName": "Reading ink",
+        "tonalRamp": [
+          "oklch(0.15 0.0047 129.13)",
+          "oklch(0.26 0.0099 129.13)",
+          "oklch(0.38 0.0156 129.13)",
+          "oklch(0.5 0.0156 129.13)",
+          "oklch(0.62 0.0156 129.13)",
+          "oklch(0.74 0.0116 129.13)",
+          "oklch(0.86 0.0062 129.13)",
+          "oklch(0.95 0.0022 129.13)"
+        ]
+      },
+      "neutral": {
+        "role": "neutral",
+        "displayName": "Selected filter",
+        "tonalRamp": [
+          "oklch(0.15 0.0047 129.13)",
+          "oklch(0.26 0.0099 129.13)",
+          "oklch(0.38 0.0156 129.13)",
+          "oklch(0.5 0.0156 129.13)",
+          "oklch(0.62 0.0156 129.13)",
+          "oklch(0.74 0.0116 129.13)",
+          "oklch(0.86 0.0062 129.13)",
+          "oklch(0.95 0.0022 129.13)"
+        ]
+      },
+      "neutral-content": {
+        "role": "neutral",
+        "displayName": "Selected filter label",
+        "tonalRamp": [
+          "oklch(0.15 0.0025 91.48)",
+          "oklch(0.26 0.0052 91.48)",
+          "oklch(0.38 0.0082 91.48)",
+          "oklch(0.5 0.0082 91.48)",
+          "oklch(0.62 0.0082 91.48)",
+          "oklch(0.74 0.0061 91.48)",
+          "oklch(0.86 0.0033 91.48)",
+          "oklch(0.95 0.0012 91.48)"
+        ]
+      },
+      "field-surface": {
+        "role": "neutral",
+        "displayName": "Writing surface",
+        "tonalRamp": [
+          "oklch(0.15 0.0016 95.1)",
+          "oklch(0.26 0.0034 95.1)",
+          "oklch(0.38 0.0054 95.1)",
+          "oklch(0.5 0.0054 95.1)",
+          "oklch(0.62 0.0054 95.1)",
+          "oklch(0.74 0.004 95.1)",
+          "oklch(0.86 0.0021 95.1)",
+          "oklch(0.95 0.0008 95.1)"
+        ]
+      },
+      "print-green": {
+        "role": "secondary",
+        "displayName": "Print green",
+        "tonalRamp": [
+          "oklch(0.15 0.0164 162.98)",
+          "oklch(0.26 0.0344 162.98)",
+          "oklch(0.38 0.0541 162.98)",
+          "oklch(0.5 0.0541 162.98)",
+          "oklch(0.62 0.0541 162.98)",
+          "oklch(0.74 0.0402 162.98)",
+          "oklch(0.86 0.0216 162.98)",
+          "oklch(0.95 0.0077 162.98)"
+        ]
+      },
+      "error": {
+        "role": "tertiary",
+        "displayName": "Correction ink",
+        "tonalRamp": [
+          "oklch(0.15 0.0414 25.75)",
+          "oklch(0.26 0.0869 25.75)",
+          "oklch(0.38 0.1365 25.75)",
+          "oklch(0.5 0.1365 25.75)",
+          "oklch(0.62 0.1365 25.75)",
+          "oklch(0.74 0.1014 25.75)",
+          "oklch(0.86 0.0546 25.75)",
+          "oklch(0.95 0.0195 25.75)"
+        ]
+      },
+      "source-ground": {
+        "role": "neutral",
+        "displayName": "Command ground",
+        "tonalRamp": [
+          "oklch(0.15 0.0047 141.15)",
+          "oklch(0.26 0.0099 141.15)",
+          "oklch(0.38 0.0155 141.15)",
+          "oklch(0.5 0.0155 141.15)",
+          "oklch(0.62 0.0155 141.15)",
+          "oklch(0.74 0.0115 141.15)",
+          "oklch(0.86 0.0062 141.15)",
+          "oklch(0.95 0.0022 141.15)"
+        ]
+      },
+      "source-ink": {
+        "role": "neutral",
+        "displayName": "Command text",
+        "tonalRamp": [
+          "oklch(0.15 0.0058 93.67)",
+          "oklch(0.26 0.0121 93.67)",
+          "oklch(0.38 0.019 93.67)",
+          "oklch(0.5 0.019 93.67)",
+          "oklch(0.62 0.019 93.67)",
+          "oklch(0.74 0.0141 93.67)",
+          "oklch(0.86 0.0076 93.67)",
+          "oklch(0.95 0.0027 93.67)"
+        ]
+      },
+      "source-emphasis": {
+        "role": "primary",
+        "displayName": "Selected command tab",
+        "tonalRamp": [
+          "oklch(0.15 0.0339 56.25)",
+          "oklch(0.26 0.0712 56.25)",
+          "oklch(0.38 0.1119 56.25)",
+          "oklch(0.5 0.1119 56.25)",
+          "oklch(0.62 0.1119 56.25)",
+          "oklch(0.74 0.0831 56.25)",
+          "oklch(0.86 0.0448 56.25)",
+          "oklch(0.95 0.016 56.25)"
+        ]
+      },
+      "primary-dark": {
+        "role": "primary",
+        "displayName": "Vermilion action (dark)",
+        "tonalRamp": [
+          "oklch(0.15 0.0371 47.03)",
+          "oklch(0.26 0.078 47.03)",
+          "oklch(0.38 0.1225 47.03)",
+          "oklch(0.5 0.1225 47.03)",
+          "oklch(0.62 0.1225 47.03)",
+          "oklch(0.74 0.091 47.03)",
+          "oklch(0.86 0.049 47.03)",
+          "oklch(0.95 0.0175 47.03)"
+        ]
+      },
+      "primary-content-dark": {
+        "role": "neutral",
+        "displayName": "Primary action label (dark)",
+        "tonalRamp": [
+          "oklch(0.15 0.0092 61.41)",
+          "oklch(0.26 0.0192 61.41)",
+          "oklch(0.38 0.0302 61.41)",
+          "oklch(0.5 0.0302 61.41)",
+          "oklch(0.62 0.0302 61.41)",
+          "oklch(0.74 0.0225 61.41)",
+          "oklch(0.86 0.0121 61.41)",
+          "oklch(0.95 0.0043 61.41)"
+        ]
+      },
+      "secondary-dark": {
+        "role": "neutral",
+        "displayName": "Supporting ink (dark)",
+        "tonalRamp": [
+          "oklch(0.15 0.0061 122.91)",
+          "oklch(0.26 0.0128 122.91)",
+          "oklch(0.38 0.0201 122.91)",
+          "oklch(0.5 0.0201 122.91)",
+          "oklch(0.62 0.0201 122.91)",
+          "oklch(0.74 0.0149 122.91)",
+          "oklch(0.86 0.008 122.91)",
+          "oklch(0.95 0.0029 122.91)"
+        ]
+      },
+      "accent-dark": {
+        "role": "secondary",
+        "displayName": "Passage highlight (dark)",
+        "tonalRamp": [
+          "oklch(0.15 0.0113 52.85)",
+          "oklch(0.26 0.0238 52.85)",
+          "oklch(0.38 0.0374 52.85)",
+          "oklch(0.5 0.0374 52.85)",
+          "oklch(0.62 0.0374 52.85)",
+          "oklch(0.74 0.0278 52.85)",
+          "oklch(0.86 0.015 52.85)",
+          "oklch(0.95 0.0053 52.85)"
+        ]
+      },
+      "accent-content-dark": {
+        "role": "primary",
+        "displayName": "Terracotta ink (dark)",
+        "tonalRamp": [
+          "oklch(0.15 0.0269 55.12)",
+          "oklch(0.26 0.0564 55.12)",
+          "oklch(0.38 0.0887 55.12)",
+          "oklch(0.5 0.0887 55.12)",
+          "oklch(0.62 0.0887 55.12)",
+          "oklch(0.74 0.0659 55.12)",
+          "oklch(0.86 0.0355 55.12)",
+          "oklch(0.95 0.0127 55.12)"
+        ]
+      },
+      "base-100-dark": {
+        "role": "neutral",
+        "displayName": "Index paper (dark)",
+        "tonalRamp": [
+          "oklch(0.15 0.0029 145.27)",
+          "oklch(0.26 0.0061 145.27)",
+          "oklch(0.38 0.0096 145.27)",
+          "oklch(0.5 0.0096 145.27)",
+          "oklch(0.62 0.0096 145.27)",
+          "oklch(0.74 0.0071 145.27)",
+          "oklch(0.86 0.0038 145.27)",
+          "oklch(0.95 0.0014 145.27)"
+        ]
+      },
+      "base-200-dark": {
+        "role": "neutral",
+        "displayName": "Working sheet (dark)",
+        "tonalRamp": [
+          "oklch(0.15 0.0039 140.46)",
+          "oklch(0.26 0.0082 140.46)",
+          "oklch(0.38 0.0129 140.46)",
+          "oklch(0.5 0.0129 140.46)",
+          "oklch(0.62 0.0129 140.46)",
+          "oklch(0.74 0.0096 140.46)",
+          "oklch(0.86 0.0052 140.46)",
+          "oklch(0.95 0.0018 140.46)"
+        ]
+      },
+      "base-content-dark": {
+        "role": "neutral",
+        "displayName": "Reading ink (dark)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 91.55)",
+          "oklch(0.26 0.0105 91.55)",
+          "oklch(0.38 0.0165 91.55)",
+          "oklch(0.5 0.0165 91.55)",
+          "oklch(0.62 0.0165 91.55)",
+          "oklch(0.74 0.0122 91.55)",
+          "oklch(0.86 0.0066 91.55)",
+          "oklch(0.95 0.0024 91.55)"
+        ]
+      },
+      "neutral-dark": {
+        "role": "neutral",
+        "displayName": "Selected filter (dark)",
+        "tonalRamp": [
+          "oklch(0.15 0.0053 128.95)",
+          "oklch(0.26 0.0112 128.95)",
+          "oklch(0.38 0.0176 128.95)",
+          "oklch(0.5 0.0176 128.95)",
+          "oklch(0.62 0.0176 128.95)",
+          "oklch(0.74 0.013 128.95)",
+          "oklch(0.86 0.007 128.95)",
+          "oklch(0.95 0.0025 128.95)"
+        ]
+      },
+      "neutral-content-dark": {
+        "role": "neutral",
+        "displayName": "Selected filter label (dark)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 91.55)",
+          "oklch(0.26 0.0105 91.55)",
+          "oklch(0.38 0.0165 91.55)",
+          "oklch(0.5 0.0165 91.55)",
+          "oklch(0.62 0.0165 91.55)",
+          "oklch(0.74 0.0122 91.55)",
+          "oklch(0.86 0.0066 91.55)",
+          "oklch(0.95 0.0024 91.55)"
+        ]
+      },
+      "field-surface-dark": {
+        "role": "neutral",
+        "displayName": "Writing surface (dark)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 140.46)",
+          "oklch(0.26 0.0083 140.46)",
+          "oklch(0.38 0.0131 140.46)",
+          "oklch(0.5 0.0131 140.46)",
+          "oklch(0.62 0.0131 140.46)",
+          "oklch(0.74 0.0097 140.46)",
+          "oklch(0.86 0.0052 140.46)",
+          "oklch(0.95 0.0019 140.46)"
+        ]
+      },
+      "print-green-dark": {
+        "role": "secondary",
+        "displayName": "Print green (dark)",
+        "tonalRamp": [
+          "oklch(0.15 0.0197 147)",
+          "oklch(0.26 0.0413 147)",
+          "oklch(0.38 0.0649 147)",
+          "oklch(0.5 0.0649 147)",
+          "oklch(0.62 0.0649 147)",
+          "oklch(0.74 0.0482 147)",
+          "oklch(0.86 0.026 147)",
+          "oklch(0.95 0.0093 147)"
+        ]
+      },
+      "error-dark": {
+        "role": "tertiary",
+        "displayName": "Correction ink (dark)",
+        "tonalRamp": [
+          "oklch(0.15 0.0268 35.35)",
+          "oklch(0.26 0.0563 35.35)",
+          "oklch(0.38 0.0884 35.35)",
+          "oklch(0.5 0.0884 35.35)",
+          "oklch(0.62 0.0884 35.35)",
+          "oklch(0.74 0.0657 35.35)",
+          "oklch(0.86 0.0354 35.35)",
+          "oklch(0.95 0.0126 35.35)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Page title",
+        "purpose": "Names the prompt, workshop or supporting page."
+      },
+      "catalogue-headline": {
+        "displayName": "Catalogue title",
+        "purpose": "Introduces the index next to its drawer."
+      },
+      "index-title": {
+        "displayName": "Index title",
+        "purpose": "Names a prompt in a comparison row."
+      },
+      "compact-headline": {
+        "displayName": "Compact catalogue title",
+        "purpose": "Fits the full title when the drawer gives up its column."
+      },
+      "lead": {
+        "displayName": "Introduction",
+        "purpose": "Shared size for the catalogue instruction and the first authored prompt paragraph."
+      },
+      "section-title": {
+        "displayName": "Section size",
+        "purpose": "Standard section titles and the size of narrow index titles."
+      },
+      "editorial-section": {
+        "displayName": "Working section",
+        "purpose": "Titles the major sections of a sheet."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Authored paragraphs, editable text and trial output."
+      },
+      "label": {
+        "displayName": "Field label",
+        "purpose": "Visible name above an editable value."
+      },
+      "small-body": {
+        "displayName": "Supporting text",
+        "purpose": "Controls, summaries, metadata and instructions."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Compact counts, category names and source captions."
+      },
+      "markdown-source": {
+        "displayName": "Markdown source",
+        "purpose": "Exact selectable template text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "saved-shortcuts",
+        "value": "0 8px 24px color-mix(in srgb, var(--color-base-content) 12%, transparent)",
+        "purpose": "Separates the open saved-shortcuts panel from the rows beneath it."
+      }
+    ],
+    "motion": [
+      {
+        "name": "feedback-time",
+        "value": "140ms",
+        "purpose": "Short border feedback on controls."
+      },
+      {
+        "name": "motion-reveal",
+        "value": "260ms",
+        "purpose": "Bookmark, copy confirmation, first passage association and direction arrow."
+      },
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Fast start and quiet rest for directional reveals."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "catalogue-category-select",
+        "value": "62rem"
+      },
+      {
+        "name": "stack-preparation-workshop",
+        "value": "52rem"
+      },
+      {
+        "name": "stack-index-row",
+        "value": "40rem"
+      },
+      {
+        "name": "compact-header-and-workshop-metadata",
+        "value": "35rem"
+      },
+      {
+        "name": "compact-catalogue-container",
+        "value": "17rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Copy action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action for the prepared text.",
+      "html": "<button type=\"button\" class=\"ds-primary\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>Copier le prompt</button>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:1px solid var(--color-primary,light-dark(#a13c1d,#ffa578));border-radius:var(--radius-ui,4px);background:var(--color-primary,light-dark(#a13c1d,#ffa578));color:var(--color-primary-content,light-dark(#faf8f2,#2d1f13));font:500 .875rem/1.4 var(--font-sans,\"Inter Variable\",Inter,system-ui,sans-serif);cursor:pointer}.ds-primary:hover,.ds-primary:active{background:var(--color-accent-content,light-dark(#883416,#ffc299))}.ds-primary:focus-visible{outline:2px solid var(--color-primary,light-dark(#a13c1d,#ffa578));outline-offset:3px}@media(forced-colors:active){.ds-primary:focus-visible{outline-color:Highlight}}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "An outlined alternative beside the primary action.",
+      "html": "<button type=\"button\" class=\"ds-ghost\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 0 1 9-9 9 9 0 0 1 9 9 9 9 0 0 1-9 9\"/><path d=\"M3 4v8h8\"/></svg>Annuler la modification</button>",
+      "css": ".ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:1px solid var(--field-border,light-dark(#837f70,#858b7c));border-radius:var(--radius-ui,4px);background:transparent;color:var(--color-base-content,light-dark(#23271f,#f3efe3));font:500 .875rem/1.4 var(--font-sans,\"Inter Variable\",Inter,system-ui,sans-serif);cursor:pointer}.ds-ghost:hover{background:var(--color-base-200,light-dark(#efede4,#262b25))}.ds-ghost:active{color:var(--color-accent-content,light-dark(#883416,#ffc299));background:var(--color-accent,light-dark(#f4e3d3,#483326))}.ds-ghost:focus-visible{outline:2px solid var(--color-primary,light-dark(#a13c1d,#ffa578));outline-offset:3px}@media(forced-colors:active){.ds-ghost:focus-visible{outline-color:Highlight}}"
+    },
+    {
+      "name": "Site navigation",
+      "kind": "nav",
+      "refersTo": "site-navigation",
+      "description": "A shared pair of text links with an underlined current page.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Navigation principale\"><a href=\"/\" aria-current=\"page\">Catalogue</a><a href=\"/atelier/\">Atelier</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:clamp(.85rem,2.5vw,2rem)}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--color-secondary,light-dark(#585b50,#bdc2b4));font:550 .875rem/1.55 var(--font-sans,\"Inter Variable\",Inter,system-ui,sans-serif);text-decoration:none}.ds-nav [aria-current=\"page\"]{color:var(--color-base-content,light-dark(#23271f,#f3efe3));text-decoration:underline;text-decoration-color:var(--signal,light-dark(#dc5728,#ff955d));text-decoration-thickness:2px;text-underline-offset:.5em}.ds-nav a:hover,.ds-nav a:active{color:var(--color-primary,light-dark(#a13c1d,#ffa578))}.ds-nav a:focus-visible{outline:2px solid var(--color-primary,light-dark(#a13c1d,#ffa578));outline-offset:3px}@media(forced-colors:active){.ds-nav a:focus-visible{outline-color:Highlight}}"
+    },
+    {
+      "name": "Category filter",
+      "kind": "button",
+      "refersTo": "category-selected",
+      "description": "The active category remains legible next to its count.",
+      "html": "<button type=\"button\" class=\"ds-category\" aria-pressed=\"true\">Développement <span aria-hidden=\"true\">7</span></button>",
+      "css": ".ds-category{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;border:1px solid transparent;border-radius:var(--radius-ui,4px);background:var(--color-neutral,light-dark(#23271f,#474c42));color:var(--color-neutral-content,light-dark(#faf8f2,#f3efe3));font:500 .875rem/1.4 var(--font-sans,\"Inter Variable\",Inter,system-ui,sans-serif);cursor:pointer}.ds-category{gap:.6rem;padding-inline:.85rem}.ds-category span{font-size:.8125rem;font-variant-numeric:tabular-nums}.ds-category:hover,.ds-category:active{color:var(--color-neutral-content,light-dark(#faf8f2,#f3efe3));background:var(--color-neutral,light-dark(#23271f,#474c42))}@media(forced-colors:active){.ds-category[aria-pressed=\"true\"]{border-color:Highlight}}.ds-category:focus-visible{outline:2px solid var(--color-primary,light-dark(#a13c1d,#ffa578));outline-offset:3px}@media(forced-colors:active){.ds-category:focus-visible{outline-color:Highlight}}"
+    },
+    {
+      "name": "Index entry",
+      "kind": "custom",
+      "refersTo": "index-entry",
+      "description": "The task link and bookmark have separate targets, with the authored outcome and field count alongside.",
+      "html": "<article class=\"ds-entry\"><div class=\"ds-name\"><h3><a href=\"/prompts/faire-une-revue-de-code/\">Faire une revue de code</a></h3><span><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m18 7 5 5-5 5M6 17l-5-5 5-5M14.5 4l-5 16\"/></svg> Développement</span></div><p>Repérez les corrections à apporter à un changement de code avant de l’intégrer.</p><span class=\"ds-count\">5 champs</span><button type=\"button\" aria-pressed=\"false\" aria-label=\"Favori « Faire une revue de code »\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"/></svg></button><span class=\"ds-open\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg></span></article>",
+      "css": ".ds-entry{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.25fr) auto 44px auto;align-items:center;gap:.8rem;padding:1.22rem .5rem 1.22rem 0;border-block:1px solid var(--color-base-300,light-dark(#cecac0,#474c42));font:400 .875rem/1.5 var(--font-sans,\"Inter Variable\",Inter,system-ui,sans-serif);color:var(--color-secondary,light-dark(#585b50,#bdc2b4))}.ds-entry h3{margin:0;color:var(--color-base-content,light-dark(#23271f,#f3efe3));font:570 clamp(1.1rem,1.65vw,1.43rem)/1.2 var(--font-sans,\"Inter Variable\",Inter,system-ui,sans-serif);letter-spacing:-.03em}.ds-entry a{color:inherit;text-decoration:none}.ds-entry a::after{position:absolute;inset:0;content:\"\"}.ds-entry a:hover{color:var(--color-primary,light-dark(#a13c1d,#ffa578))}.ds-entry a:focus-visible::after{outline:2px solid var(--color-primary,light-dark(#a13c1d,#ffa578));outline-offset:-2px}.ds-entry:has(a:hover){background:var(--color-base-200,light-dark(#efede4,#262b25))}.ds-entry p{margin:0}.ds-name span{display:inline-flex;align-items:center;gap:.4rem;margin-top:.35rem;color:var(--print-green,light-dark(#315846,#a7ceaa));font-size:.8125rem}.ds-count{white-space:nowrap;font-variant-numeric:tabular-nums}.ds-entry button{width:44px;height:44px;z-index:1;display:grid;place-items:center;background:transparent;border:0;border-radius:var(--radius-ui,4px);color:var(--color-secondary,light-dark(#585b50,#bdc2b4));cursor:pointer}.ds-entry button:hover,.ds-entry button:active{background:var(--color-base-200,light-dark(#efede4,#262b25));color:var(--color-primary,light-dark(#a13c1d,#ffa578))}.ds-open{color:var(--color-primary,light-dark(#a13c1d,#ffa578))}@media(max-width:40rem){.ds-entry{grid-template-columns:minmax(0,1fr) auto}.ds-entry h3{font-size:var(--type-section-title,1.25rem)}.ds-entry p{grid-column:1/-1;grid-row:2}.ds-count{grid-column:2}.ds-entry button{grid-column:2;grid-row:1}.ds-open{display:none}}.ds-entry button:focus-visible{outline:2px solid var(--color-primary,light-dark(#a13c1d,#ffa578));outline-offset:3px}@media(forced-colors:active){.ds-entry button:focus-visible{outline-color:Highlight}}"
+    },
+    {
+      "name": "Multiline field",
+      "kind": "input",
+      "refersTo": "text-entry",
+      "description": "A fixed label above a resizable field for a literal answer.",
+      "html": "<label class=\"ds-field\">Changements à relire<textarea class=\"ds-textarea\" rows=\"3\"></textarea></label>",
+      "css": ".ds-field{display:grid;gap:.5rem;color:var(--color-base-content,light-dark(#23271f,#f3efe3));font:500 1rem/1.4 var(--font-sans,\"Inter Variable\",Inter,system-ui,sans-serif)}.ds-textarea{min-height:5.25rem;padding:.5rem .75rem;border:1px solid var(--field-border,light-dark(#837f70,#858b7c));border-radius:var(--radius-ui,4px);background:var(--field-surface,light-dark(#fffefa,#232822));color:var(--color-base-content,light-dark(#23271f,#f3efe3));font:400 1rem/1.5 var(--font-sans,\"Inter Variable\",Inter,system-ui,sans-serif);resize:vertical;caret-color:var(--color-primary,light-dark(#a13c1d,#ffa578))}.ds-textarea:disabled{background:var(--color-base-200,light-dark(#efede4,#262b25));border-color:var(--color-base-300,light-dark(#cecac0,#474c42));color:var(--color-secondary,light-dark(#585b50,#bdc2b4))}.ds-textarea:focus-visible{outline:2px solid var(--color-primary,light-dark(#a13c1d,#ffa578));outline-offset:3px}@media(forced-colors:active){.ds-textarea:focus-visible{outline-color:Highlight}}"
+    },
+    {
+      "name": "Passage association",
+      "kind": "button",
+      "refersTo": "passage-link",
+      "description": "An exact quoted source passage paired with its editable field.",
+      "html": "<button type=\"button\" class=\"ds-passage\"><q>l’équipe produit</q><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg><span>Destinataire</span></button>",
+      "css": ".ds-passage{display:inline-flex;align-items:baseline;gap:.5rem;max-width:100%;min-height:36px;padding:.35rem 0;background:transparent;border:0;color:var(--color-base-content,light-dark(#23271f,#f3efe3));font:400 .875rem/1.55 var(--font-sans,\"Inter Variable\",Inter,system-ui,sans-serif);text-align:start;cursor:pointer}.ds-passage q{padding-inline:.12em;background:var(--color-accent,light-dark(#f4e3d3,#483326));color:var(--color-accent-content,light-dark(#883416,#ffc299));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ds-passage span{font-weight:550}.ds-passage svg{flex:none;align-self:center;color:var(--color-secondary,light-dark(#585b50,#bdc2b4))}.ds-passage:hover span,.ds-passage:active span{color:var(--color-primary,light-dark(#a13c1d,#ffa578))}.ds-passage:focus-visible{outline:2px solid var(--color-primary,light-dark(#a13c1d,#ffa578));outline-offset:3px}@media(forced-colors:active){.ds-passage:focus-visible{outline-color:Highlight}}"
+    },
+    {
+      "name": "Markdown preview",
+      "kind": "custom",
+      "refersTo": "prompt-preview",
+      "description": "A labelled, keyboard-focusable region for the literal prepared text.",
+      "html": "<div class=\"ds-source\"><div class=\"ds-caption\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v6h6M8 13h8m-8 4h6\"/></svg> Markdown</div><pre tabindex=\"0\" aria-label=\"Texte du prompt\" role=\"region\"><code><span>### Demande</span>\n\nRésumez le comportement attendu.</code></pre></div>",
+      "css": ".ds-source{border:1px solid var(--color-base-300,light-dark(#cecac0,#474c42));border-radius:var(--radius-ui,4px);background:var(--field-surface,light-dark(#fffefa,#232822));color:var(--color-base-content,light-dark(#23271f,#f3efe3))}.ds-caption{display:flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-bottom:1px solid var(--color-base-300,light-dark(#cecac0,#474c42));color:var(--color-secondary,light-dark(#585b50,#bdc2b4));font:500 .8125rem/1.55 var(--font-sans,\"Inter Variable\",Inter,system-ui,sans-serif);user-select:none}.ds-source pre{margin:0;padding:1rem;max-width:72ch;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;font:400 .875rem/1.65 var(--font-mono,ui-monospace,SFMono-Regular,Consolas,monospace);font-variant-ligatures:none}.ds-source code{font:inherit}.ds-source code span{color:var(--color-primary,light-dark(#a13c1d,#ffa578));font-weight:600}.ds-source pre:focus-visible{outline:2px solid var(--color-primary,light-dark(#a13c1d,#ffa578));outline-offset:-3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Fichier d’atelier",
+    "overview": "A vermilion drawer filled with paper index cards introduces the catalogue. A reader compares tasks across ruled entries, prepares a prompt on a sheet with its fields and result, and can open the workshop to turn a passage into a reusable field.",
+    "keyCharacteristics": [
+      "Warm paper, green-black ink and a vermilion action color.",
+      "Newsreader headings, Inter controls and monospace source text.",
+      "Ruled entries with full outcomes and independent bookmarks."
+    ],
+    "rules": [],
+    "dos": [
+      "Do show the first authored paragraph and field count when a reader is choosing a prompt.",
+      "Do preserve exact whitespace and selectable source text during editing and copying.",
+      "Do identify a possible example result and let the reader try its input."
+    ],
+    "donts": [
+      "Don't clip an outcome to make adjacent entries the same height.",
+      "Don't move an entry when its bookmark changes state.",
+      "Don't rely on color alone to confirm copying or identify a field association."
+    ]
+  }
+}

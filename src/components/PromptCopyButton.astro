@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  compact?: boolean;
+  describedBy?: string;
+}
+
+const { compact = false, describedBy } = Astro.props;
+const label = compact ? 'Copier la commande' : 'Copier le prompt';
+---
+
+<button
+  class:list={[
+    'btn',
+    compact ? 'btn-ghost btn-square' : 'btn-primary copy-button',
+  ]}
+  type="button"
+  aria-describedby={describedBy}
+  title={compact ? label : undefined}
+  data-copy
+  hidden
+>
+  <span class="copy-icon" data-copy-icon>
+    <Icon name="copy" />
+  </span>
+  <span class="copy-icon" data-copied-icon hidden>
+    <Icon name="check" />
+  </span>
+  <span class:list={[compact && 'sr-only']} data-copy-label>
+    {label}
+  </span>
+</button>

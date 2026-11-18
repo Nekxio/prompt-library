@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  promptId: string;
+  promptTitle?: string;
+}
+
+const { promptId, promptTitle } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={['btn btn-ghost favorite-toggle', { 'btn-square': promptTitle }]}
+  data-favorite={promptId}
+  aria-label={promptTitle ? `Favori « ${promptTitle} »` : undefined}
+  aria-pressed="false"
+  title="Ajouter aux favoris"
+  hidden
+>
+  <Icon name="bookmark" />
+  {!promptTitle && <span>Favori</span>}
+</button>

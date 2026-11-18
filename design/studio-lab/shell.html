@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr" data-concept="@@CONCEPT@@">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Prompt Library · Studio de composition</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <!-- compact-styles -->
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Aller à l’espace de travail</a>
+    <div id="shell"></div>
+    <dialog id="settings" aria-labelledby="prefs-title"></dialog>
+    <p
+      id="announce"
+      class="visually-hidden"
+      role="status"
+      aria-live="polite"
+    ></p>
+    <script id="catalog-data" type="application/json">
+      "@@DATA@@"
+    </script>
+    <!-- material-profiles -->
+    <script src="studio.js"></script>
+  </body>
+</html>
